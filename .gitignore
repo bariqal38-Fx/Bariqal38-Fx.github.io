@@ -1,0 +1,16 @@
+# OS / file explorer
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Local preview / scratch files
+__preview.html
+__probe.html
+__menu.html
+*.local.html
+
+# Logs
+*.log

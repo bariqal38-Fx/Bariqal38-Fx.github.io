@@ -1,6 +1,6 @@
 /* ==========================================================================
    Alif Bariq — Portfolio
-   main.js  —  render data, navigasi, form kontak
+   main.js — render konten dari data.js + navigasi + form kontak
    ========================================================================== */
 (() => {
     'use strict';
@@ -10,227 +10,281 @@
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* --------------------------------------------------------------------
-       1. RENDER DATA
-       -------------------------------------------------------------------- */
-    const FALLBACK_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">
-            <rect width="100%" height="100%" fill="#000000"/>
-            <text x="50%" y="50%" fill="#ff98a2" font-family="monospace" font-size="26"
-                  text-anchor="middle" dominant-baseline="middle">Gambar</text>
-        </svg>
-    `);
+    const icons = {
+        email: 'bi-envelope',
+        whatsapp: 'bi-whatsapp',
+        github: 'bi-github',
+        instagram: 'bi-instagram'
+    };
 
-    /** Muat gambar langsung + coba ulang sebelum menyerah pada cadangan. */
-    function watchImages() {
-        $$('img[data-fallback]').forEach((img) => {
-            img.loading = 'eager';
-            let tries = 0;
-            img.addEventListener('error', () => {
-                tries += 1;
-                if (tries <= 2) {
-                    img.setAttribute('src', img.getAttribute('src'));
-                    return;
-                }
-                img.src = FALLBACK_IMG;
-            });
-        });
+    /* --------------------------------------------------------------------
+       1. RENDER: HERO STATS
+       -------------------------------------------------------------------- */
+    function renderStats(items) {
+        const mount = $('#heroStats');
+        if (!mount) return;
+
+        mount.innerHTML = items.map((item) => `
+            <div class="stat">
+                <dt class="stat__value" data-count="${item.value}" data-suffix="${item.suffix || ''}">0${item.suffix || ''}</dt>
+                <dd class="stat__label">${item.label}</dd>
+            </div>
+        `).join('');
     }
 
+    /* --------------------------------------------------------------------
+       2. RENDER: ABOUT + SKILLS
+       -------------------------------------------------------------------- */
     function renderAbout(items) {
         const mount = $('#aboutCards');
         if (!mount) return;
 
         mount.innerHTML = items.map((item, i) => `
-            <article class="row reveal">
-                <span class="row-num">${String(i + 1).padStart(2, '0')}</span>
-                <div class="row-body">
-                    <h3 class="row-title">${item.title}</h3>
-                    <p class="row-desc">${item.desc}</p>
+            <article class="about-card reveal">
+                <div class="about-card__top">
+                    <span class="about-card__num">${String(i + 1).padStart(2, '0')}</span>
+                    <i class="bi ${item.icon} about-card__icon" aria-hidden="true"></i>
                 </div>
-                <i class="bi ${item.icon} row-icon" aria-hidden="true"></i>
+                <h3 class="about-card__title">${item.title}</h3>
+                <p class="about-card__desc">${item.desc}</p>
             </article>
         `).join('');
     }
 
-    function renderCertificates(items) {
-        const mount = $('#certificateGrid');
+    function renderSkills(items) {
+        const mount = $('#skillList');
         if (!mount) return;
 
-        mount.innerHTML = items.map((item) => `
-            <article class="cert reveal">
-                <a class="cert-media" href="${item.link}" target="_blank" rel="noopener noreferrer">
-                    <img src="${item.img}" alt="Sertifikat ${item.title}" decoding="async" data-fallback>
-                </a>
-                <div class="cert-body">
-                    <span class="cert-year">${item.year}</span>
-                    <h3 class="cert-title">${item.title}</h3>
-                    <p class="cert-desc">${item.desc}</p>
-                    <a class="cert-link" href="${item.link}" target="_blank" rel="noopener noreferrer">
-                        Lihat <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-        `).join('');
+        mount.innerHTML = items.map((skill) => `<span class="chip">${skill}</span>`).join('');
+    }
+
+    /* --------------------------------------------------------------------
+       3. RENDER: PROJECTS
+       -------------------------------------------------------------------- */
+    function projectMedia(item) {
+        if (item.img) {
+            const loading = item.featured ? 'eager' : 'lazy';
+            return `<img src="${item.img}" alt="Tampilan ${item.title}" loading="${loading}" decoding="async">`;
+        }
+
+        if (item.cover === 'sipadu') {
+            return `
+                <div class="cover cover--sipadu">
+                    <span class="cover__grid" aria-hidden="true"></span>
+                    <i class="bi bi-megaphone-fill cover__icon" aria-hidden="true"></i>
+                    <span class="cover__word">SIPADU</span>
+                    <span class="cover__sub">School Complaint System</span>
+                </div>`;
+        }
+
+        return `
+            <div class="cover cover--portfolio">
+                <span class="cover__word">AB<span>.</span></span>
+                <span class="cover__sub">Portfolio v3</span>
+                <span class="cover__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>`;
+    }
+
+    function projectActions(item) {
+        const actions = [];
+
+        if (item.live && /^https?:/i.test(item.live)) {
+            actions.push(`
+                <a class="btn btn--primary btn--sm" href="${item.live}" target="_blank" rel="noopener noreferrer">
+                    Live site <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>`);
+        }
+
+        if (item.repo) {
+            actions.push(`
+                <a class="btn btn--ghost btn--sm" href="${item.repo}" target="_blank" rel="noopener noreferrer">
+                    Source code
+                </a>`);
+        }
+
+        return actions.length ? `<div class="project__actions">${actions.join('')}</div>` : '';
     }
 
     function renderProjects(items) {
         const mount = $('#projectGrid');
         if (!mount) return;
 
-        mount.innerHTML = items.map((item, i) => `
-            <article class="row reveal">
-                <span class="row-num">${String(i + 1).padStart(2, '0')}</span>
-                <div class="row-body">
-                    <h3 class="row-title">${item.title}</h3>
-                    <p class="row-desc">${item.desc}</p>
+        mount.innerHTML = items.map((item) => `
+            <article class="project${item.featured ? ' project--featured' : ''} reveal">
+                <div class="project__media">
+                    ${projectMedia(item)}
+                    <span class="project__badge">${item.badge || item.category}</span>
                 </div>
-                <span class="row-arrow" aria-hidden="true">&rarr;</span>
+
+                <div class="project__body">
+                    <div class="project__meta">
+                        <span>${item.year}</span>
+                        <span>${item.category}</span>
+                    </div>
+
+                    <h3 class="project__title">${item.title}</h3>
+                    <p class="project__desc">${item.desc}</p>
+
+                    ${item.metrics ? `
+                        <ul class="project__metrics">
+                            ${item.metrics.map((m) => `
+                                <li><span>${m.k}</span><strong>${m.v}</strong></li>
+                            `).join('')}
+                        </ul>` : ''}
+
+                    <div class="tags">
+                        ${item.stack.map((tech) => `<span class="tag">${tech}</span>`).join('')}
+                    </div>
+
+                    ${projectActions(item)}
+                </div>
             </article>
         `).join('');
     }
 
-    function renderHobi(data) {
+    /* --------------------------------------------------------------------
+       4. RENDER: LAB
+       -------------------------------------------------------------------- */
+    function renderLab(items) {
+        const mount = $('#labGrid');
+        if (!mount) return;
+
+        mount.innerHTML = items.map((item) => `
+            <article class="lab-card reveal">
+                <div class="lab-card__media">
+                    ${item.img
+                        ? `<img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async">`
+                        : `<div class="lab-card__logos">
+                               ${item.logos.map((logo, i) => `<img src="${logo}" alt="AI tool ${i + 1}" loading="lazy" decoding="async">`).join('')}
+                           </div>`}
+                    <span class="lab-card__kicker">${item.kicker}</span>
+                </div>
+                <div class="lab-card__body">
+                    <h3 class="lab-card__title">${item.title}</h3>
+                    <p class="lab-card__desc">${item.desc}</p>
+                    <div class="tags">
+                        ${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    /* --------------------------------------------------------------------
+       5. RENDER: CERTIFICATES
+       -------------------------------------------------------------------- */
+    function renderCertificates(items) {
+        const mount = $('#certificateGrid');
+        if (!mount) return;
+
+        mount.innerHTML = items.map((item) => `
+            <article class="cert reveal">
+                <a class="cert__media" href="${item.link}" target="_blank" rel="noopener noreferrer" aria-label="Lihat sertifikat ${item.title}">
+                    <img src="${item.img}" alt="Sertifikat ${item.title}" loading="lazy" decoding="async">
+                    <span class="cert__year">${item.year}</span>
+                    <span class="cert__zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                </a>
+                <div class="cert__body">
+                    <h3 class="cert__title">${item.title}</h3>
+                    <p class="cert__desc">${item.desc}</p>
+                    <a class="link-arrow" href="${item.link}" target="_blank" rel="noopener noreferrer">
+                        View credential <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    /* --------------------------------------------------------------------
+       6. RENDER: HOBBY
+       -------------------------------------------------------------------- */
+    function renderHobby(data) {
+        const cap = $('#hobbyCap');
+        const quote = $('#hobbyQuote');
         const mount = $('#hobiCards');
+
+        if (cap) cap.textContent = data.feature.cap;
+        if (quote) quote.textContent = data.quote;
+
         if (!mount) return;
 
         mount.innerHTML = data.cards.map((card, i) => `
-            <figure class="shot reveal">
-                <img src="${card.img}" alt="${card.title}" decoding="async" data-fallback>
+            <figure class="hobby-card${card.featured ? ' hobby-card--featured' : ''} reveal">
+                <img src="${card.img}" alt="${card.title}" loading="lazy" decoding="async">
                 <figcaption>
                     <div>
                         <h3>${card.title}</h3>
                         <p>${card.desc}</p>
                     </div>
-                    <span class="shot-index">${String(i + 1).padStart(2, '0')}</span>
+                    <span class="hobby-card__index">${String(i + 1).padStart(2, '0')}</span>
                 </figcaption>
             </figure>
         `).join('');
     }
 
-    function renderFeatured(item) {
-        const mount = $('#featuredProject');
+    /* --------------------------------------------------------------------
+       7. RENDER: CONTACT + FOOTER + MARQUEE
+       -------------------------------------------------------------------- */
+    function renderContact(info) {
+        const list = $('#contactLinks');
+        const social = $('#footerSocial');
+
+        const links = [
+            { icon: icons.email, label: info.email, href: `mailto:${info.email}`, external: false },
+            { icon: icons.whatsapp, label: `WhatsApp · ${info.whatsappLabel}`, href: info.whatsapp, external: true },
+            { icon: icons.github, label: 'github.com/bariqal38-Fx', href: info.github, external: true },
+            { icon: icons.instagram, label: '@alifbariqq', href: info.instagram, external: true }
+        ];
+
+        if (list) {
+            list.innerHTML = links.map((link) => `
+                <li>
+                    <a href="${link.href}"${link.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+                        <i class="bi ${link.icon}" aria-hidden="true"></i>
+                        <span>${link.label}</span>
+                        <i class="bi bi-arrow-up-right link-arrow-icon" aria-hidden="true"></i>
+                    </a>
+                </li>
+            `).join('');
+        }
+
+        if (social) {
+            social.innerHTML = links.map((link) => `
+                <a href="${link.href}"${link.external ? ' target="_blank" rel="noopener noreferrer"' : ''} aria-label="${link.label}">
+                    <i class="bi ${link.icon}" aria-hidden="true"></i>
+                </a>
+            `).join('');
+        }
+    }
+
+    function renderMarquee(items) {
+        const mount = $('#marqueeTrack');
         if (!mount) return;
 
-        mount.innerHTML = `
-            <article class="feature reveal">
-                <a class="feature-media" href="${item.live || item.repo}" target="_blank" rel="noopener noreferrer"
-                   aria-label="Buka ${item.title}">
-                    <img src="${item.img}" alt="Tampilan ${item.title}" decoding="async" data-fallback>
-                </a>
-                <div class="feature-body">
-                    <p class="feature-kicker">${item.kicker}</p>
-                    <h3 class="feature-title">${item.title}</h3>
-                    <p class="feature-desc">${item.desc}</p>
-                    <div class="feature-stack">
-                        ${item.stack.map((tech) => `<span class="tag">${tech}</span>`).join('')}
-                    </div>
-                    <div class="feature-actions">
-                        <a class="btn btn--solid" href="${item.live || item.repo}" target="_blank" rel="noopener noreferrer">
-                            Lihat Live <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                        </a>
-                        <a class="btn btn--outline" href="${item.repo}" target="_blank" rel="noopener noreferrer">
-                            Kode Sumber
-                        </a>
-                    </div>
-                </div>
-            </article>
-        `;
-    }
+        const chunk = items
+            .map((item) => `<span>${item}</span><i class="bi bi-asterisk" aria-hidden="true"></i>`)
+            .join('');
 
-    function renderAll() {
-        renderAbout(PORTFOLIO.about);
-        renderCertificates(PORTFOLIO.certificates);
-        renderProjects(PORTFOLIO.projects);
-        renderHobi(PORTFOLIO.hobi);
-        renderFeatured(PORTFOLIO.featured);
-        watchImages();
+        mount.innerHTML = chunk + chunk;
     }
 
     /* --------------------------------------------------------------------
-       2. NAVIGASI
-       -------------------------------------------------------------------- */
-    function initNav() {
-        const header    = $('#siteHeader');
-        const toggle    = $('#navToggle');
-        const menu      = $('#navMenu');
-        const progress  = $('#scrollProgress');
-        const backToTop = $('#backToTop');
-
-        if (toggle && menu) {
-            const setMenu = (open) => {
-                menu.classList.toggle('open', open);
-                toggle.classList.toggle('is-open', open);
-                toggle.setAttribute('aria-expanded', String(open));
-                toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
-            };
-
-            toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-            $$('a', menu).forEach((link) => link.addEventListener('click', () => setMenu(false)));
-            document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape') setMenu(false);
-            });
-        }
-
-        const onScroll = () => {
-            const y   = window.scrollY || document.documentElement.scrollTop;
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-
-            if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-            if (header)  header.classList.toggle('scrolled', y > 24);
-            if (backToTop) backToTop.classList.toggle('show', y > 600);
-        };
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-
-        if (backToTop) {
-            backToTop.addEventListener('click', () => {
-                if (window.__smoothScrollTo) { window.__smoothScrollTo(0); return; }
-                window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-            });
-        }
-    }
-
-    /** Tandai tautan nav yang sesuai dengan section yang sedang terlihat. */
-    function initScrollSpy() {
-        const links = $$('#navMenu a');
-        if (!links.length || !('IntersectionObserver' in window)) return;
-
-        const targets = links
-            .map((link) => document.getElementById(link.getAttribute('href').slice(1)))
-            .filter(Boolean);
-        if (!targets.length) return;
-
-        const setActive = (id) => {
-            links.forEach((link) => {
-                const isActive = link.getAttribute('href') === `#${id}`;
-                link.classList.toggle('active', isActive);
-                if (isActive) link.setAttribute('aria-current', 'true');
-                else         link.removeAttribute('aria-current');
-            });
-        };
-
-        const spy = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) setActive(entry.target.id);
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-
-        targets.forEach((target) => spy.observe(target));
-    }
-
-    /* --------------------------------------------------------------------
-       3. ANIMASI TEKS
+       8. TYPING EFFECT
        -------------------------------------------------------------------- */
     function initTyping() {
         const el = $('#typingText');
         if (!el) return;
 
         const roles = PORTFOLIO.roles;
-        if (reduceMotion) { el.textContent = roles[0]; return; }
 
-        let role = 0, char = 0, deleting = false;
+        if (reduceMotion) {
+            el.textContent = roles[0];
+            return;
+        }
+
+        let role = 0;
+        let char = 0;
+        let deleting = false;
 
         const tick = () => {
             const word = roles[role];
@@ -239,13 +293,24 @@
             if (deleting) {
                 char = Math.max(0, char - 1);
                 el.textContent = word.slice(0, char);
-                if (char === 0) { deleting = false; role = (role + 1) % roles.length; delay = 350; }
-                else delay = 30;
+
+                if (char === 0) {
+                    deleting = false;
+                    role = (role + 1) % roles.length;
+                    delay = 350;
+                } else {
+                    delay = 30;
+                }
             } else {
                 char = Math.min(word.length, char + 1);
                 el.textContent = word.slice(0, char);
-                if (char === word.length) { deleting = true; delay = 1800; }
-                else delay = 65;
+
+                if (char === word.length) {
+                    deleting = true;
+                    delay = 1900;
+                } else {
+                    delay = 65;
+                }
             }
 
             setTimeout(tick, delay);
@@ -255,14 +320,59 @@
     }
 
     /* --------------------------------------------------------------------
-       4. FORM KONTAK
+       9. NAVIGATION
+       -------------------------------------------------------------------- */
+    function initNav() {
+        const toggle = $('#navToggle');
+        const nav = $('#navMenu');
+
+        if (toggle && nav) {
+            const setOpen = (open) => {
+                nav.classList.toggle('is-open', open);
+                toggle.classList.toggle('is-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+                document.body.classList.toggle('nav-open', open);
+            };
+
+            toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+            $$('a', nav).forEach((link) => link.addEventListener('click', () => setOpen(false)));
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') setOpen(false);
+            });
+
+            // Tap di luar menu menutup menu.
+            document.addEventListener('click', (event) => {
+                if (!nav.classList.contains('is-open')) return;
+                if (event.target.closest('.site-header')) return;
+                setOpen(false);
+            });
+        }
+
+        const backToTop = $('#backToTop');
+
+        if (backToTop) {
+            backToTop.addEventListener('click', () => {
+                if (window.__smoothScrollTo) {
+                    window.__smoothScrollTo(0);
+                    return;
+                }
+
+                window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+            });
+        }
+    }
+
+    /* --------------------------------------------------------------------
+       10. CONTACT FORM
        -------------------------------------------------------------------- */
     function initContactForm() {
         const form = $('#contactForm');
         if (!form) return;
 
-        const alertBox   = $('#formAlert');
-        const submitBtn  = $('#submitBtn');
+        const alertBox = $('#formAlert');
+        const submitBtn = $('#submitBtn');
         const loadingBtn = $('#loadingBtn');
 
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxt4C8BLiTquEDwsxknOQgOFcZB86S5c0M__zYsrjs4l40O6CZehs8lbWp42feWeFSX7g/exec';
@@ -277,31 +387,56 @@
         form.addEventListener('submit', (event) => {
             event.preventDefault();
 
-            submitBtn.classList.add('is-hidden');
-            loadingBtn.classList.remove('is-hidden');
+            // Honeypot: kalau terisi, hampir pasti bot. Pura-pura sukses.
+            const honeypot = form.elements.website;
+            if (honeypot && honeypot.value.trim() !== '') {
+                showAlert('success', 'Pesan Anda telah terkirim. Terima kasih!');
+                form.reset();
+                return;
+            }
+
+            if (alertBox) alertBox.hidden = true;
+
+            if (submitBtn) submitBtn.classList.add('is-hidden');
+            if (loadingBtn) loadingBtn.classList.remove('is-hidden');
 
             fetch(SCRIPT_URL, { method: 'POST', body: new FormData(form) })
-                .then(() => { showAlert('success', 'Pesan Anda telah terkirim. Terima kasih!'); form.reset(); })
-                .catch(() => showAlert('error', 'Terjadi kesalahan. Silakan coba lagi.'))
+                .then(() => {
+                    showAlert('success', 'Pesan Anda telah terkirim. Terima kasih!');
+                    form.reset();
+                })
+                .catch(() => {
+                    showAlert('error', 'Terjadi kesalahan. Silakan coba lagi atau hubungi WhatsApp.');
+                })
                 .finally(() => {
-                    loadingBtn.classList.add('is-hidden');
-                    submitBtn.classList.remove('is-hidden');
+                    if (loadingBtn) loadingBtn.classList.add('is-hidden');
+                    if (submitBtn) submitBtn.classList.remove('is-hidden');
                 });
         });
     }
 
     /* --------------------------------------------------------------------
-       INISIALISASI
+       INIT
        -------------------------------------------------------------------- */
     function init() {
-        renderAll();
+        renderStats(PORTFOLIO.stats);
+        renderAbout(PORTFOLIO.about);
+        renderSkills(PORTFOLIO.skills);
+        renderProjects(PORTFOLIO.projects);
+        renderLab(PORTFOLIO.lab);
+        renderCertificates(PORTFOLIO.certificates);
+        renderHobby(PORTFOLIO.hobi);
+        renderContact(PORTFOLIO.contact);
+        renderMarquee(PORTFOLIO.skills);
+
         initNav();
-        initScrollSpy();
         initTyping();
         initContactForm();
 
         const yearEl = $('#year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        document.dispatchEvent(new CustomEvent('portfolio:rendered'));
     }
 
     if (document.readyState === 'loading') {

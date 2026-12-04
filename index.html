@@ -3,272 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
-    <meta name="description" content="Portofolio Alif Bariq Al-Qalbi — Software Engineering, AI Exploration, dan Financial Market Analysis.">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Portofolio Alif Bariq Al-Qalbi — software engineering, eksplorasi AI, dan analisis pasar finansial. Lihat proyek, sertifikat, dan cara menghubungi.">
     <meta name="author" content="Alif Bariq Al-Qalbi">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Alif Bariq — Portfolio">
-    <meta property="og:description" content="Portofolio Alif Bariq Al-Qalbi — Software Engineering, AI Exploration, dan Financial Market Analysis.">
-    <meta property="og:image" content="img/profil.png">
-    <title>Alif Bariq — Portfolio</title>
+    <meta property="og:title" content="Alif Bariq — Software & AI Portfolio">
+    <meta property="og:description" content="Software engineering, eksplorasi AI, dan analisis pasar finansial. Proyek: Finance Journal Pro, SIPADU, dan Portfolio.">
+    <meta property="og:url" content="https://bariqal38-fx.github.io/">
+    <meta property="og:image" content="https://bariqal38-fx.github.io/img/alif-hero.jpg">
+    <meta property="og:image:width" content="1100">
+    <meta property="og:image:height" content="1100">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://bariqal38-fx.github.io/">
+    <title>Alif Bariq — Software &amp; AI Portfolio</title>
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' font-weight='700' fill='%23ff98a2' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='27' font-weight='700' fill='%23d7ff3e' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
     <link rel="stylesheet" href="assets/css/style.css">
     <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
-
-    <!-- ===== LEMARI PORTOFOLIO: pintu pembuka ===== -->
-    <div class="wardrobe" id="wardrobe">
-        <div class="wardrobe__scene">
-            <div class="door door--left">
-                <div class="door__inner">
-                    <span class="door__panel"></span>
-                    <span class="door__panel"></span>
-                </div>
-                <span class="door__handle"></span>
-            </div>
-            <div class="door door--right">
-                <div class="door__inner">
-                    <span class="door__panel"></span>
-                    <span class="door__panel"></span>
-                </div>
-                <span class="door__handle"></span>
-            </div>
-        </div>
-        <div class="wardrobe__cta">
-            <p class="wardrobe__eyebrow">Lemari Portofolio</p>
-            <h2 class="wardrobe__name">Alif Bariq<span>Al-Qalbi</span></h2>
-            <button class="wardrobe__btn" id="openWardrobe" type="button">Buka Lemari</button>
-            <p class="wardrobe__hint">klik di mana saja atau gulir untuk masuk</p>
-        </div>
-    </div>
-
-    <!-- ===== Bingkai lemari: penanda sedang di dalam ===== -->
-    <div class="cabinet" id="cabinet" aria-hidden="true">
-        <span class="cabinet__side cabinet__side--left"></span>
-        <span class="cabinet__side cabinet__side--right"></span>
-        <span class="cabinet__top"></span>
-    </div>
     <a class="skip-link" href="#main">Lewati ke konten</a>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
+    <!-- ================= HEADER ================= -->
     <header class="site-header" id="siteHeader">
-        <nav class="nav" aria-label="Navigasi utama">
-            <a class="brand" href="#home">AB<span class="brand-dot">.</span></a>
-            <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Buka menu">
-                <span></span><span></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a class="nav-link active" href="#home">Home</a></li>
-                <li><a class="nav-link" href="#about">About</a></li>
-                <li><a class="nav-link" href="#sertifikat">Sertifikat</a></li>
-                <li><a class="nav-link" href="#hobi">Hobi</a></li>
-                <li><a class="nav-link" href="#work">Work</a></li>
-                <li><a class="nav-link" href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+        <div class="container header-inner">
+            <a class="brand" href="#home" aria-label="Alif Bariq — kembali ke atas">
+                <span class="brand-text">AB</span><span class="brand-dot">.</span>
+            </a>
+
+            <nav class="nav" id="navMenu" aria-label="Navigasi utama">
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#work">Work</a>
+                <a class="nav-link" href="#lab">Lab</a>
+                <a class="nav-link" href="#certificates">Certificates</a>
+                <a class="nav-link" href="#hobby">Hobby</a>
+            </nav>
+
+            <div class="header-actions">
+                <a class="header-cta" href="#contact">
+                    Let's talk <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+                <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Buka menu">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
     </header>
 
     <main id="main">
 
+        <!-- ================= HERO ================= -->
         <section class="hero" id="home">
+            <div class="hero-grid" aria-hidden="true"></div>
+            <div class="hero-glow" aria-hidden="true"></div>
+
             <div class="container hero-inner">
-                <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Terbuka untuk Kolaborasi &amp; Inovasi</p>
+                <div class="hero-copy">
+                    <p class="eyebrow" data-reveal>
+                        <span class="pulse" aria-hidden="true"></span>
+                        Open for collaboration · 2026
+                    </p>
 
-                <h1 class="hero-title" id="hero-title">
-                    <span>Alif Bariq</span>
-                    <span class="hero-title-alt">Al-Qalbi</span>
-                </h1>
+                    <h1 class="hero-title" data-reveal>
+                        <span class="hero-title__line">Alif Bariq</span>
+                        <span class="hero-title__line hero-title__line--accent">Al-Qalbi</span>
+                    </h1>
 
-                <p class="hero-role"><span id="typingText"></span><span class="caret" aria-hidden="true"></span></p>
+                    <p class="hero-role" data-reveal>
+                        <span class="mono">[</span>
+                        <span id="typingText"></span><span class="caret" aria-hidden="true"></span>
+                        <span class="mono">]</span>
+                    </p>
 
-                <p class="hero-desc">
-                    Eksplorasi tanpa batas di dunia Rekayasa Perangkat Lunak, Kecerdasan Buatan,
-                    serta Analisis Financial Market. Halaman ini adalah etalase perjalanan dan
-                    progres eksplorasi saya.
-                </p>
+                    <p class="hero-desc" data-reveal>
+                        Siswa Rekayasa Perangkat Lunak di SMKN 5 Malang yang membangun
+                        produk web, mengeksplorasi AI, dan membaca pasar finansial dengan data.
+                        Saya suka mengubah masalah yang rumit menjadi antarmuka yang sederhana.
+                    </p>
 
-                <div class="hero-actions">
-                    <a class="btn btn--solid" href="#work">Lihat Proyek <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
-                    <a class="btn btn--outline" href="#contact">Hubungi Saya</a>
+                    <div class="hero-actions" data-reveal>
+                        <a class="btn btn--primary" href="#work">
+                            View selected work <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                        </a>
+                        <a class="btn btn--ghost" href="#contact">Get in touch</a>
+                    </div>
+
+                    <dl class="hero-stats" id="heroStats" data-reveal></dl>
                 </div>
 
-                <figure class="hero-media">
-                    <img src="img/alif-jas.png" alt="Potret Alif Bariq Al-Qalbi">
-                    <figcaption class="hero-media-cap">ALIF BARIQ AL-QALBI — SMKN 5 MALANG</figcaption>
-                </figure>
+                <div class="hero-visual" data-reveal>
+                    <div class="portrait">
+                        <img src="img/alif-hero.jpg" alt="Potret Alif Bariq Al-Qalbi" width="1100" height="1100" fetchpriority="high">
+                        <span class="portrait__corner portrait__corner--tl" aria-hidden="true"></span>
+                        <span class="portrait__corner portrait__corner--br" aria-hidden="true"></span>
+                        <span class="portrait__label">SMKN 5 MALANG · RPL</span>
+                    </div>
+
+                    <div class="code-card" aria-hidden="true">
+                        <div class="code-card__bar">
+                            <span></span><span></span><span></span>
+                            <em>profile.ts</em>
+                        </div>
+                        <pre><code><span class="c-key">const</span> <span class="c-var">alif</span> = {
+  <span class="c-prop">role</span>: <span class="c-str">"Software &amp; AI"</span>,
+  <span class="c-prop">stack</span>: [<span class="c-str">"React"</span>, <span class="c-str">"PHP"</span>, <span class="c-str">"SQL"</span>],
+  <span class="c-prop">markets</span>: <span class="c-str">"data-driven"</span>,
+  <span class="c-prop">status</span>: <span class="c-str">"building"</span>
+};</code></pre>
+                    </div>
+
+                    <div class="hero-badge" aria-hidden="true">
+                        <svg viewBox="0 0 120 120">
+                            <defs>
+                                <path id="badgeCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
+                            </defs>
+                            <text>
+                                <textPath href="#badgeCircle" startOffset="0%">ALIF BARIQ · SOFTWARE · AI · MARKETS · </textPath>
+                            </text>
+                        </svg>
+                        <i class="bi bi-asterisk"></i>
+                    </div>
+                </div>
             </div>
 
-            <div class="container hero-terminal">
-                <div class="terminal">
-                    <div class="terminal-bar"><span class="terminal-title">alif@fx: ~</span></div>
-                    <pre class="terminal-body"><code><span class="tk-key">const</span> <span class="tk-var">developer</span> = {
-    <span class="tk-prop">name</span>: <span class="tk-str">"Alif Bariq Al-Qalbi"</span>,
-    <span class="tk-prop">focus</span>: [<span class="tk-str">"Artificial Intelligence"</span>, <span class="tk-str">"Web Dev"</span>, <span class="tk-str">"Trading"</span>],
-    <span class="tk-prop">mindset</span>: <span class="tk-str">"Continuous Improvement &amp; Data-Driven"</span>,
-    <span class="tk-prop">status</span>: <span class="tk-str">"Building the Future"</span>
-};
-
-<span class="tk-key">export default</span> developer;</code></pre>
-                </div>
+            <div class="marquee" aria-hidden="true">
+                <div class="marquee__track" id="marqueeTrack"></div>
             </div>
         </section>
 
+        <!-- ================= ABOUT ================= -->
         <section class="section" id="about">
             <div class="container">
                 <header class="section-head">
-                    <p class="eyebrow">01 / Tentang Saya</p>
-                    <h2 class="section-title">About Me</h2>
-                </header>
-                <div class="rows" id="aboutCards"></div>
-            </div>
-        </section>
-
-        <section class="section" id="sertifikat">
-            <div class="container">
-                <header class="section-head">
-                    <p class="eyebrow">02 / Prestasi &amp; Pendidikan</p>
-                    <h2 class="section-title">Sertifikat &amp; Penghargaan</h2>
-                    <p class="section-sub">
-                        Penghargaan dan rekam jejak prestasi dalam ajang Lomba Dai, Penulis,
-                        serta Komunikasi Islami.
-                    </p>
-                </header>
-            </div>
-            <div class="rail-wrap" id="certWrap">
-                <div class="rail-sticky">
-                    <div class="rail-viewport">
-                        <div class="rail" id="certificateGrid"></div>
-                    </div>
-                    <div class="rail-bar">
-                        <p class="rail-hint">gulir ke bawah — galeri bergeser ke samping</p>
-                        <div class="rail-btns">
-                            <button type="button" class="rail-btn" id="certPrev" aria-label="Sertifikat sebelumnya"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-                            <button type="button" class="rail-btn" id="certNext" aria-label="Sertifikat berikutnya"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="hobi">
-            <div class="container">
-                <header class="section-head">
-                    <p class="eyebrow">03 / Hobi</p>
-                    <h2 class="section-title">Hobi</h2>
-                    <p class="section-sub">
-                        "Di sela aktivitas berkode, saya menghabiskan waktu dengan bermain gitar —
-                        belajar akor, fingerstyle, dan lagu-lagu favorit. Musik mengasah
-                        kesabaran, fokus, dan kreativitas saya."
-                    </p>
-                </header>
-            </div>
-
-            <div class="dive" id="hobiDive">
-                <div class="dive__sticky">
-                    <img class="dive__guitar" src="gitar/gitar-pink-hd.png" alt="">
-                    <div class="dive__word" aria-hidden="true"><span>MUSIK</span></div>
-                    <p class="dive__cap">MASUK KE DALAM GITAR</p>
-                    <p class="dive__hint">GULIR — MASUK LEBIH DALAM</p>
-                </div>
-            </div>
-
-            <div class="container">
-                <div class="hobi-grid" id="hobiCards"></div>
-
-                <blockquote class="quote">
-                    <p>"Tidak semua kelelahan tubuh bisa dibicarakan secara lisan,
-                       kadang ada seseorang yang menceritakan lelahnya dengan
-                       indah petik jarinya."</p>
-                </blockquote>
-            </div>
-        </section>
-
-        <section class="section" id="work">
-            <div class="container">
-                <header class="section-head">
-                    <p class="eyebrow">04 / AI Integration</p>
-                    <h2 class="section-title">Work Assistants</h2>
-                </header>
-                <div class="rows" id="projectGrid"></div>
-            </div>
-        </section>
-
-        <section class="section" id="project">
-            <div class="container">
-                <header class="section-head">
-                    <p class="eyebrow">05 / Project Unggulan</p>
-                    <h2 class="section-title">Featured Project</h2>
-                </header>
-                <div id="featuredProject"></div>
-            </div>
-        </section>
-
-        <section class="section" id="contact">
-            <div class="container">
-                <header class="section-head">
-                    <p class="eyebrow">06 / Mari Berkomunikasi</p>
-                    <h2 class="section-title">Contact Me</h2>
+                    <p class="kicker" data-reveal>01 — About</p>
+                    <h2 class="section-title" data-reveal>
+                        Curious by default,<br><em>building</em> by habit.
+                    </h2>
                 </header>
 
-                <div class="contact-wrap">
-                    <form class="contact-form" id="contactForm" name="submit-to-google-sheet">
-                        <div class="form-alert" id="formAlert" role="status" hidden></div>
-                        <div class="form-group">
-                            <label class="form-label" for="nama">Nama Lengkap</label>
-                            <input class="form-control" type="text" id="nama" name="nama" placeholder="Masukkan nama Anda..." required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="email">Alamat Email</label>
-                            <input class="form-control" type="email" id="email" name="email" placeholder="nama@domain.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="pesan">Pesan</label>
-                            <textarea class="form-control" id="pesan" name="pesan" rows="4" placeholder="Tuliskan pesan atau ide kolaborasi..." required></textarea>
-                        </div>
-                        <button class="btn btn--solid btn--block" id="submitBtn" type="submit">
-                            Kirim Pesan <i class="bi bi-send" aria-hidden="true"></i>
-                        </button>
-                        <button class="btn btn--block is-hidden" id="loadingBtn" type="button" disabled>
-                            <span class="spinner" aria-hidden="true"></span> Mengirim...
-                        </button>
-                    </form>
-
-                    <div class="contact-alt">
-                        <p class="contact-alt-label">Atau langsung chat lewat WhatsApp</p>
-                        <a class="btn btn--outline" href="https://wa.me/6282142511517" target="_blank" rel="noopener noreferrer">
-                            <i class="bi bi-whatsapp" aria-hidden="true"></i> 0821 4251 1517
+                <div class="about-layout">
+                    <div class="about-statement" data-reveal>
+                        <p class="lead">
+                            Saya percaya produk yang baik lahir dari rasa ingin tahu yang sehat:
+                            coba, ukur, perbaiki, ulangi.
+                        </p>
+                        <p>
+                            Sehari-hari saya menulis kode untuk web, merapikan database, dan
+                            mempelajari hal baru dari dokumentasi. Di luar layar, saya berlatih
+                            gitar dan mencatat pergerakan pasar — dua hal yang sama-sama melatih
+                            kesabaran, disiplin, dan kepekaan terhadap pola.
+                        </p>
+                        <a class="link-arrow" href="#contact">
+                            Let's work together <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>
+
+                    <div class="about-cards" id="aboutCards"></div>
                 </div>
+
+                <div class="skills" id="skillList" aria-label="Keahlian"></div>
+            </div>
+        </section>
+
+        <!-- ================= WORK ================= -->
+        <section class="section section--work" id="work">
+            <div class="container">
+                <header class="section-head section-head--row">
+                    <div>
+                        <p class="kicker" data-reveal>02 — Selected Work</p>
+                        <h2 class="section-title" data-reveal>Things I've <em>built</em>.</h2>
+                    </div>
+                    <p class="section-note" data-reveal>
+                        Dari aplikasi keuangan full-stack sampai sistem pengaduan sekolah.
+                        Setiap proyek punya masalah nyata yang harus diselesaikan.
+                    </p>
+                </header>
+
+                <div class="project-grid" id="projectGrid"></div>
+            </div>
+        </section>
+
+        <!-- ================= LAB ================= -->
+        <section class="section section--lab" id="lab">
+            <div class="container">
+                <header class="section-head section-head--row">
+                    <div>
+                        <p class="kicker" data-reveal>03 — Trading &amp; AI Lab</p>
+                        <h2 class="section-title" data-reveal>Eksperimen di <em>luar</em> kelas.</h2>
+                    </div>
+                    <p class="section-note" data-reveal>
+                        Bukan klaim hasil instan — ini catatan proses belajar membaca pasar
+                        dan memakai AI dengan cara yang bertanggung jawab.
+                    </p>
+                </header>
+
+                <div class="lab-grid" id="labGrid"></div>
+            </div>
+        </section>
+
+        <!-- ================= CERTIFICATES ================= -->
+        <section class="section" id="certificates">
+            <div class="container">
+                <header class="section-head section-head--row">
+                    <div>
+                        <p class="kicker" data-reveal>04 — Awards</p>
+                        <h2 class="section-title" data-reveal>Certificates &amp; <em>recognition</em>.</h2>
+                    </div>
+                    <p class="section-note" data-reveal>
+                        Rekam jejak di bidang literasi, dakwah, dan public speaking.
+                    </p>
+                </header>
+
+                <div class="cert-grid" id="certificateGrid"></div>
+            </div>
+        </section>
+
+        <!-- ================= HOBBY ================= -->
+        <section class="section section--hobby" id="hobby">
+            <div class="container">
+                <header class="section-head">
+                    <p class="kicker" data-reveal>05 — Hobby</p>
+                    <h2 class="section-title" data-reveal>Off-screen, <em>on stage</em>.</h2>
+                </header>
+
+                <div class="hobby-feature" data-reveal>
+                    <div class="hobby-feature__media">
+                        <img src="gitar/gitar-pink.png" alt="Gitar elektrik pink" loading="lazy" decoding="async">
+                        <span class="hobby-feature__word" aria-hidden="true">MUSIK</span>
+                    </div>
+                    <div class="hobby-feature__body">
+                        <p class="hobby-feature__cap" id="hobbyCap"></p>
+                        <blockquote class="hobby-quote" id="hobbyQuote"></blockquote>
+                    </div>
+                </div>
+
+                <div class="hobby-grid" id="hobiCards"></div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section class="section section--contact" id="contact">
+            <div class="container contact-layout">
+                <div class="contact-copy" data-reveal>
+                    <p class="kicker">06 — Contact</p>
+                    <h2 class="section-title">Have an idea?<br><em>Let's talk.</em></h2>
+                    <p class="contact-desc">
+                        Terbuka untuk kolaborasi proyek, diskusi teknologi, atau sekadar
+                        bertukar pikiran. Pesan biasanya dibalas dalam 1–2 hari.
+                    </p>
+
+                    <ul class="contact-links" id="contactLinks"></ul>
+                </div>
+
+                <form class="contact-form" id="contactForm" name="submit-to-google-sheet" data-reveal>
+                    <div class="form-alert" id="formAlert" role="status" hidden></div>
+
+                    <div class="form-hp" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nama">Nama lengkap</label>
+                        <input class="form-control" type="text" id="nama" name="nama" placeholder="Nama Anda..." required minlength="2" maxlength="80" autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input class="form-control" type="email" id="email" name="email" placeholder="nama@domain.com" required autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="pesan">Pesan</label>
+                        <textarea class="form-control" id="pesan" name="pesan" rows="5" placeholder="Ceritakan ide atau kebutuhan Anda..." required minlength="10" maxlength="2000"></textarea>
+                    </div>
+
+                    <button class="btn btn--primary btn--block" id="submitBtn" type="submit">
+                        Kirim pesan <i class="bi bi-send" aria-hidden="true"></i>
+                    </button>
+                    <button class="btn btn--primary btn--block is-hidden" id="loadingBtn" type="button" disabled>
+                        <span class="spinner" aria-hidden="true"></span> Mengirim...
+                    </button>
+                </form>
             </div>
         </section>
 
     </main>
 
+    <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p class="footer-copy">© <span id="year">2026</span> Alif Bariq Al-Qalbi — Dibuat dengan <i class="bi bi-suit-heart-fill" aria-hidden="true"></i></p>
-            <div class="social">
-                <a href="https://wa.me/6282142511517" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
-                <a href="https://www.instagram.com/alifbariqq" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-                <a href="https://github.com/bariqal38-Fx" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+            <div class="footer-brand">
+                <span class="brand-text">AB</span><span class="brand-dot">.</span>
+                <p>Alif Bariq Al-Qalbi<br><span>Software · AI · Markets</span></p>
             </div>
+
+            <p class="footer-copy">
+                © <span id="year">2026</span> Alif Bariq Al-Qalbi. Dibuat dengan
+                <i class="bi bi-suit-heart-fill" aria-hidden="true"></i> dan banyak kopi.
+            </p>
+
+            <div class="social" id="footerSocial"></div>
         </div>
     </footer>
 
     <button class="back-to-top" id="backToTop" type="button" title="Kembali ke atas" aria-label="Kembali ke atas">
         <i class="bi bi-arrow-up" aria-hidden="true"></i>
     </button>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Alif Bariq Al-Qalbi",
+      "url": "https://bariqal38-fx.github.io/",
+      "image": "https://bariqal38-fx.github.io/img/alif-hero.jpg",
+      "jobTitle": "Software Engineer",
+      "description": "Software engineering, eksplorasi AI, dan analisis pasar finansial.",
+      "knowsAbout": ["Web Development", "Artificial Intelligence", "Financial Markets", "React", "PHP", "PostgreSQL"],
+      "sameAs": [
+        "https://github.com/bariqal38-Fx",
+        "https://www.instagram.com/alifbariqq"
+      ]
+    }
+    </script>
 
     <script src="assets/js/data.js"></script>
     <script src="assets/js/main.js"></script>

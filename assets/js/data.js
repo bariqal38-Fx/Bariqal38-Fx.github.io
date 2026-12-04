@@ -1,45 +1,150 @@
 /* ==========================================================================
-   DATA PORTOFOLIO
+   DATA PORTOFOLIO — Alif Bariq Al-Qalbi
    --------------------------------------------------------------------------
-   ✏️  Mau menambah / mengubah isi? Edit ARRAY di bawah ini saja.
+   Semua konten yang bisa diubah ada di file ini.
+   Tambah project / sertifikat cukup edit array di bawah, lalu refresh.
 
-   Contoh menambah sertifikat:
-       {
-         title: 'Judul Sertifikat',
-         year: '2026',
-         desc: 'Penjelasan singkat.',
-         img: 'akademik/ser6.png',
-         link: 'akademik/ser6.png'
-       },
-
-   Simpan file, lalu muat ulang halaman. Tidak perlu menyentuh file lain.
+   Struktur project:
+     {
+       title, year, category, desc,
+       img     : 'path/gambar.jpg'   (opsional)
+       cover   : 'sipadu' | 'portfolio' (cover CSS kalau tanpa gambar)
+       badge, stack: ['React', 'PHP'],
+       live, repo, featured: true/false,
+       metrics: [{ k: 'Auth', v: 'HttpOnly' }]
+     }
    ========================================================================== */
 
 const PORTFOLIO = {
 
-    /* Teks yang berjalan di hero (efek mengetik) */
+    /* Teks yang mengetik di hero */
     roles: [
-        'Software & AI Engineer',
-        'Frontend Developer',
-        'Financial & Forex Trader',
+        'Software Engineer',
+        'AI Explorer',
+        'Financial Market Analyst',
         'Continuous Learner'
     ],
 
-    /* Kartu di section "About Me" */
+    /* Angka singkat di hero */
+    stats: [
+        { value: 3,  suffix: '',  label: 'Featured projects' },
+        { value: 5,  suffix: '',  label: 'Awards & certificates' },
+        { value: 12, suffix: '+', label: 'Technologies used' }
+    ],
+
+    /* Kartu "About" */
     about: [
         {
             icon: 'bi-code-slash',
-            title: 'Pengembangan Perangkat&nbsp;Lunak',
-            desc: 'Berfokus pada pembuatan antarmuka yang bersih, responsif, dan fungsional. Selalu mencari pendekatan efisien dalam memecahkan masalah koding.'
+            title: 'Software Engineering',
+            desc: 'Membangun antarmuka yang bersih, responsif, dan fungsional. Fokus pada logika yang rapi, performa, dan pengalaman pengguna yang terasa natural.'
         },
         {
             icon: 'bi-cpu',
-            title: 'Eksplorasi AI & Sains Data',
-            desc: 'Memiliki antusiasme tinggi pada penerapan algoritma kecerdasan buatan, pemrosesan data, dan integrasi modul cerdas ke dalam platform modern.'
+            title: 'AI & Data Exploration',
+            desc: 'Mengeksplorasi penerapan AI untuk mempercepat riset, menulis kode, dan membaca pola data — bukan untuk menggantikan proses berpikir.'
+        },
+        {
+            icon: 'bi-graph-up-arrow',
+            title: 'Financial Markets',
+            desc: 'Mempelajari struktur pasar, manajemen risiko, dan jurnal trading. Semua keputusan diukur, dicatat, lalu dievaluasi dengan data.'
         }
     ],
 
-    /* Kartu di section "Sertifikat & Penghargaan" */
+    /* Chip skill */
+    skills: [
+        'HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS',
+        'PHP', 'MySQL', 'PostgreSQL', 'Express', 'Node.js', 'Git',
+        'Figma', 'Pine Script', 'Python', 'Linux'
+    ],
+
+    /* ------------------------------------------------------------------
+       PROJECT UNGGULAN
+       ------------------------------------------------------------------ */
+    projects: [
+        {
+            title: 'Finance Journal Pro',
+            year: '2026',
+            category: 'Full-Stack Web App',
+            desc: 'Aplikasi jurnal keuangan pribadi dengan panel monitoring admin. Mencatat pemasukan & pengeluaran (teks maupun suara), menghitung rasio keuangan, dan mengekspor mutasi ke CSV. Sesi login memakai cookie HttpOnly, transaksi selalu difilter berdasarkan pemilik dari server, dan endpoint admin dilindungi role.',
+            img: 'work/finance-journal-pro.png',
+            badge: 'Featured',
+            stack: ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Neon', 'Tailwind CSS'],
+            metrics: [
+                { k: 'Auth', v: 'HttpOnly session' },
+                { k: 'Data', v: 'PostgreSQL' },
+                { k: 'Deploy', v: 'Vercel' }
+            ],
+            live: 'https://finance-nu-eight-81.vercel.app/',
+            repo: 'https://github.com/bariqal38-Fx/finance',
+            featured: true
+        },
+        {
+            title: 'SIPADU',
+            year: '2026',
+            category: 'School Complaint System',
+            desc: 'Sistem pengaduan siswa berbasis web untuk menyampaikan aspirasi sarana, kebersihan, keamanan, dan layanan akademik. Dilengkapi login Google OAuth, multi-bahasa, lampiran gambar/PDF, dashboard admin, serta alur tanggapan dan umpan balik.',
+            cover: 'sipadu',
+            badge: 'PHP · MySQL',
+            stack: ['PHP', 'MySQL', 'Bootstrap', 'OAuth 2.0'],
+            metrics: [
+                { k: 'Role', v: 'Siswa / Petugas / Admin' },
+                { k: 'Bahasa', v: '4 bahasa' },
+                { k: 'Upload', v: 'JPG · PNG · PDF' }
+            ],
+            live: 'https://sipadu.freedev.app',
+            repo: '',
+            featured: false
+        },
+        {
+            title: 'Portfolio v3',
+            year: '2026',
+            category: 'Personal Website',
+            desc: 'Website yang sedang Anda lihat. Dibangun tanpa framework, dengan HTML semantik, CSS modern, animasi ringan, dan konten yang dipisahkan ke satu file data. Didesain untuk cepat, aksesibel, dan mudah diperbarui.',
+            cover: 'portfolio',
+            badge: 'HTML · CSS · JS',
+            stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+            metrics: [
+                { k: 'Bundle', v: 'No framework' },
+                { k: 'Host', v: 'GitHub Pages' },
+                { k: 'Motion', v: 'Reduced-motion aware' }
+            ],
+            live: '#home',
+            repo: 'https://github.com/bariqal38-Fx/Bariqal38-Fx.github.io',
+            featured: false
+        }
+    ],
+
+    /* ------------------------------------------------------------------
+       TRADING & AI LAB
+       ------------------------------------------------------------------ */
+    lab: [
+        {
+            kicker: 'Trading Experiment',
+            title: 'Market Structure Study',
+            desc: 'Latihan membaca struktur pasar: area demand/supply, konfirmasi breakout, dan penempatan stop loss yang logis. Setiap ide diuji di chart sebelum dipakai.',
+            img: 'Unik/trade3.jpeg',
+            tags: ['Price Action', 'Risk Management', 'Backtesting']
+        },
+        {
+            kicker: 'AI Exploration',
+            title: 'AI-Assisted Workflow',
+            desc: 'Menggunakan Gemini, Claude, dan ChatGPT sebagai partner riset: mempercepat debugging, membandingkan pendekatan arsitektur, dan merapikan dokumentasi.',
+            logos: ['work/1.jpg', 'work/2.jpg', 'work/3.jpg'],
+            tags: ['Gemini', 'Claude', 'ChatGPT']
+        },
+        {
+            kicker: 'Quant Journal',
+            title: 'Risk / Reward Discipline',
+            desc: 'Kerangka kerja sederhana untuk menjaga konsistensi: tentukan risiko per posisi, target minimal 1:2, catat emosi, lalu evaluasi hasil dalam jangka panjang.',
+            img: 'Unik/trade2.png',
+            tags: ['1:2 RR', 'Journaling', 'Discipline']
+        }
+    ],
+
+    /* ------------------------------------------------------------------
+       SERTIFIKAT & PENGHARGAAN
+       ------------------------------------------------------------------ */
     certificates: [
         {
             title: 'Dai Muda',
@@ -51,56 +156,43 @@ const PORTFOLIO = {
         {
             title: 'Penulis Nasional',
             year: '2023',
-            desc: 'Bentuk apresiasi atas dedikasi dan kontribusi aktif dalam bidang literasi nasional melalui program Gerakan Sekolah Menulis Buku Nasional (GSMB Nasional) oleh Nyalanesia.',
+            desc: 'Apresiasi atas dedikasi dan kontribusi aktif dalam bidang literasi nasional melalui Gerakan Sekolah Menulis Buku Nasional (GSMB Nasional) oleh Nyalanesia.',
             img: 'akademik/ser2.png',
             link: 'akademik/ser2.png'
         },
         {
             title: 'Kompetensi Menulis',
             year: '2023',
-            desc: 'Sertifikat kompetensi yang membuktikan keahlian dan kepiawaian dalam mengolah kata serta menyusun karya tulis melalui keikutsertaan dalam rangkaian pelatihan literasi nasional.',
+            desc: 'Sertifikat kompetensi yang membuktikan keahlian mengolah kata dan menyusun karya tulis melalui rangkaian pelatihan literasi nasional.',
             img: 'akademik/ser3.png',
             link: 'akademik/ser3.png'
         },
         {
             title: 'Akademi Penyair Juara',
             year: '2024',
-            desc: 'Kelulusan Workshop 52 Jam Akademi Penyair Juara Nyalanesia. Menegaskan komitmen tinggi dalam mengasah bakat kepenyairan dan keterampilan seni sastra secara intensif.',
+            desc: 'Kelulusan Workshop 52 Jam Akademi Penyair Juara Nyalanesia. Menegaskan komitmen dalam mengasah bakat kepenyairan dan keterampilan seni sastra.',
             img: 'akademik/ser4.png',
             link: 'akademik/ser4.png'
         },
         {
             title: 'Juara I Lomba Dai',
             year: '2025',
-            desc: "Penghargaan Juara I Lomba Dai dalam rangka Isra' Mi'raj Nabi Muhammad SAW. Menunjukkan keahlian public speaking tinggi dalam menginspirasi generasi muda.",
+            desc: "Penghargaan Juara I Lomba Dai dalam rangka Isra' Mi'raj Nabi Muhammad SAW. Menunjukkan kemampuan public speaking untuk menginspirasi generasi muda.",
             img: 'akademik/ser5.png',
             link: 'akademik/ser5.png'
         }
     ],
 
-    /* Kartu di section "Work Assistants" */
-    projects: [
-        {
-            title: 'Google Gemini',
-            desc: 'Kapasitas Input Raksasa, terhubung langsung dengan pencarian real-time, serta multimodal canggih untuk memproses teks, gambar, dan analisis tabel data secara cepat.',
-            img: 'work/1.jpg'
-        },
-        {
-            title: 'Anthropic Claude',
-            desc: 'Jagonya arsitektur UI/UX clean code (HTML/CSS/React), sangat patuh pada instruksi kompleks dan detail alur logika website modern.',
-            img: 'work/2.jpg'
-        },
-        {
-            title: 'OpenAI ChatGPT',
-            desc: 'Sangat andal dalam menulis Pine Script & MQL untuk alur trading, pengujian strategi kuantitatif, serta debugging logika skrip teknis.',
-            img: 'work/3.jpg'
-        }
-    ],
-
-    /* Section "Hobi & Gitar" */
+    /* ------------------------------------------------------------------
+       HOBI & GITAR
+       ------------------------------------------------------------------ */
     hobi: {
-
-        /* Kartu foto kegiatan bermain gitar (urutan = kiri, tengah, kanan) */
+        feature: {
+            img: 'gitar/gitar-pink.png',
+            word: 'MUSIK',
+            cap: 'Di sela aktivitas berkode, gitar jadi tempat untuk berhenti sejenak, menyusun ulang fokus, lalu kembali dengan energi baru.'
+        },
+        quote: '"Tidak semua kelelahan tubuh bisa dibicarakan secara lisan, kadang ada seseorang yang menceritakan lelahnya dengan indah petik jarinya."',
         cards: [
             {
                 title: 'Training di Studio',
@@ -121,15 +213,12 @@ const PORTFOLIO = {
         ]
     },
 
-    /* Project unggulan yang ditampilkan di portofolio */
-    featured: {
-        title: 'Finance Journal Pro',
-        kicker: 'Web App · Full-Stack · 2026',
-        desc: 'Aplikasi jurnal keuangan pribadi lengkap dengan panel monitoring admin. Pengguna dapat mencatat pemasukan & pengeluaran (teks maupun suara), melihat rasio keuangan, dan mengekspor mutasi ke CSV — semuanya tersimpan aman di PostgreSQL dengan kata sandi terenkripsi bcrypt.',
-        img: 'work/finance-journal-pro.png',
-        tag: 'Full-Stack',
-        stack: ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Neon', 'Firebase', 'Tailwind CSS', 'Vite'],
-        live: 'https://finance-nu-eight-81.vercel.app/',
-        repo: 'https://github.com/bariqal38-Fx/finance'
+    /* Kontak */
+    contact: {
+        email: 'bariqal38@gmail.com',
+        whatsapp: 'https://wa.me/6282142511517',
+        whatsappLabel: '0821 4251 1517',
+        github: 'https://github.com/bariqal38-Fx',
+        instagram: 'https://www.instagram.com/alifbariqq'
     }
 };
