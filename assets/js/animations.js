@@ -78,17 +78,18 @@
        -------------------------------------------------------------------- */
     function initScrollSpy() {
         const links = $$('#navMenu .nav-link');
-        if (!links.length || !('IntersectionObserver' in window)) return;
 
-        const map = new Map();
+        const pairs = links
+            .map((link) => {
+                const id = link.getAttribute('href');
+                if (!id || !id.startsWith('#')) return null;
 
-        links.forEach((link) => {
-            const id = link.getAttribute('href');
-            if (!id || !id.startsWith('#')) return;
+                const section = document.querySelector(id);
+                return section ? { link, section } : null;
+            })
+            .filter(Boolean);
 
-            const section = document.querySelector(id);
-            if (section) map.set(section, link);
-        });
+        if (!pairs.length) return;
 
         const setActive = (activeLink) => {
             links.forEach((link) => {
@@ -100,18 +101,25 @@
             });
         };
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const link = map.get(entry.target);
-                if (link) setActive(link);
+        const update = raf(() => {
+            const y = window.scrollY || document.documentElement.scrollTop;
+            const line = y + window.innerHeight * 0.38;
+            let active = null;
+
+            pairs.forEach(({ link, section }) => {
+                const rect = section.getBoundingClientRect();
+                const top = rect.top + y;
+                const bottom = top + rect.height;
+
+                if (top <= line && bottom > line) active = link;
             });
-        }, {
-            rootMargin: '-40% 0px -50% 0px',
-            threshold: 0
+
+            setActive(active);
         });
 
-        map.forEach((_link, section) => observer.observe(section));
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+        update();
     }
 
     /* --------------------------------------------------------------------
