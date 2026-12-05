@@ -13,7 +13,7 @@
     --surface-2: #1b1b20;
     --ink: #f2efe9;
     --muted: #a0a0aa;
-    --muted-2: #6f6f7a;
+    --muted-2: #8a8a94;
     --accent: #d7ff3e;
     --accent-soft: rgba(215, 255, 62, .12);
     --accent-2: #ff7a4d;
@@ -588,6 +588,11 @@ html.js [data-reveal].is-visible {
     pointer-events: none;
 }
 
+.portrait picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
 .portrait img {
     width: 100%;
     height: 100%;
