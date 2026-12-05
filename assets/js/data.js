@@ -11,7 +11,7 @@
        cover   : 'sipadu' | 'portfolio' (cover CSS kalau tanpa gambar)
        badge, stack: ['React', 'PHP'],
        live, repo, featured: true/false,
-       metrics: [{ k: 'Auth', v: 'HttpOnly' }]
+       metrics: [{ k: 'Login', v: 'HttpOnly' }]
      }
    ========================================================================== */
 
@@ -19,35 +19,41 @@ const PORTFOLIO = {
 
     /* Teks yang mengetik di hero */
     roles: [
-        'Software Engineer',
+        'Belajar Web Development',
         'AI Explorer',
-        'Financial Market Analyst',
-        'Continuous Learner'
+        'Pasar Finansial',
+        'Terus Belajar'
     ],
 
     /* Angka singkat di hero */
     stats: [
-        { value: 3,  suffix: '',  label: 'Featured projects' },
-        { value: 5,  suffix: '',  label: 'Awards & certificates' },
-        { value: 12, suffix: '+', label: 'Technologies used' }
+        { value: 3,  suffix: '',  label: 'Proyek pilihan' },
+        { value: 5,  suffix: '',  label: 'Sertifikat & penghargaan' },
+        { value: 12, suffix: '+', label: 'Teknologi dicoba' }
     ],
+
+    /* Moto di bagian About */
+    motto: {
+        text: 'Execute with measurable risk.',
+        note: 'Jalankan dengan risiko yang terukur — bukan sekadar nekat.'
+    },
 
     /* Kartu "About" */
     about: [
         {
             icon: 'bi-code-slash',
-            title: 'Software Engineering',
-            desc: 'Membangun antarmuka yang bersih, responsif, dan fungsional. Fokus pada logika yang rapi, performa, dan pengalaman pengguna yang terasa natural.'
+            title: 'Web Development',
+            desc: 'Masih tahap belajar membangun web: HTML, CSS, JavaScript, lalu PHP dan database. Fokusnya bikin tampilan yang rapi, cepat, dan gampang dipakai.'
         },
         {
             icon: 'bi-cpu',
-            title: 'AI & Data Exploration',
-            desc: 'Mengeksplorasi penerapan AI untuk mempercepat riset, menulis kode, dan membaca pola data — bukan untuk menggantikan proses berpikir.'
+            title: 'AI Exploration',
+            desc: 'Memakai AI sebagai teman belajar: bantu riset, cari error, dan memahami kode. Bukan untuk menggantikan proses berpikir, tapi mempercepat belajar.'
         },
         {
             icon: 'bi-graph-up-arrow',
             title: 'Financial Markets',
-            desc: 'Mempelajari struktur pasar, manajemen risiko, dan jurnal trading. Semua keputusan diukur, dicatat, lalu dievaluasi dengan data.'
+            desc: 'Mengamati pasar saham, crypto, dan instrumen lain dengan cara yang terukur. Belajar manajemen risiko dan mencatat keputusan, bukan mengejar hasil instan.'
         }
     ],
 
@@ -65,13 +71,13 @@ const PORTFOLIO = {
         {
             title: 'Finance Journal Pro',
             year: '2026',
-            category: 'Full-Stack Web App',
-            desc: 'Aplikasi jurnal keuangan pribadi dengan panel monitoring admin. Mencatat pemasukan & pengeluaran (teks maupun suara), menghitung rasio keuangan, dan mengekspor mutasi ke CSV. Sesi login memakai cookie HttpOnly, transaksi selalu difilter berdasarkan pemilik dari server, dan endpoint admin dilindungi role.',
+            category: 'Aplikasi Web Full-Stack',
+            desc: 'Aplikasi jurnal keuangan pribadi dengan panel admin. Mencatat pemasukan & pengeluaran (teks maupun suara), menghitung rasio keuangan, dan mengekspor mutasi ke CSV. Login memakai cookie HttpOnly, data tiap pengguna dipisah dari server, dan halaman admin dibatasi role.',
             img: 'work/finance-journal-pro.png',
-            badge: 'Featured',
+            badge: 'Unggulan',
             stack: ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Neon', 'Tailwind CSS'],
             metrics: [
-                { k: 'Auth', v: 'HttpOnly session' },
+                { k: 'Login', v: 'HttpOnly session' },
                 { k: 'Data', v: 'PostgreSQL' },
                 { k: 'Deploy', v: 'Vercel' }
             ],
@@ -82,7 +88,7 @@ const PORTFOLIO = {
         {
             title: 'SIPADU',
             year: '2026',
-            category: 'School Complaint System',
+            category: 'Sistem Pengaduan Sekolah',
             desc: 'Sistem pengaduan siswa berbasis web untuk menyampaikan aspirasi sarana, kebersihan, keamanan, dan layanan akademik. Dilengkapi login Google OAuth, multi-bahasa, lampiran gambar/PDF, dashboard admin, serta alur tanggapan dan umpan balik.',
             cover: 'sipadu',
             badge: 'PHP · MySQL',
@@ -99,13 +105,13 @@ const PORTFOLIO = {
         {
             title: 'Portfolio v3',
             year: '2026',
-            category: 'Personal Website',
+            category: 'Website Pribadi',
             desc: 'Website yang sedang Anda lihat. Dibangun tanpa framework, dengan HTML semantik, CSS modern, animasi ringan, dan konten yang dipisahkan ke satu file data. Didesain untuk cepat, aksesibel, dan mudah diperbarui.',
             cover: 'portfolio',
             badge: 'HTML · CSS · JS',
             stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
             metrics: [
-                { k: 'Bundle', v: 'No framework' },
+                { k: 'Bundle', v: 'Tanpa framework' },
                 { k: 'Host', v: 'GitHub Pages' },
                 { k: 'Motion', v: 'Reduced-motion aware' }
             ],
@@ -116,29 +122,29 @@ const PORTFOLIO = {
     ],
 
     /* ------------------------------------------------------------------
-       TRADING & AI LAB
+       PASAR FINANSIAL & AI LAB
        ------------------------------------------------------------------ */
     lab: [
         {
-            kicker: 'Trading Experiment',
-            title: 'Market Structure Study',
-            desc: 'Latihan membaca struktur pasar: area demand/supply, konfirmasi breakout, dan penempatan stop loss yang logis. Setiap ide diuji di chart sebelum dipakai.',
+            kicker: 'Market Study',
+            title: 'Belajar Struktur Pasar',
+            desc: 'Mengamati pasar saham, crypto, dan instrumen lain: area demand/supply, konfirmasi breakout, dan penempatan stop loss yang logis. Semua ide diuji dulu di chart sebelum dipakai.',
             img: 'Unik/trade3.jpeg',
-            tags: ['Price Action', 'Risk Management', 'Backtesting']
+            tags: ['Price Action', 'Manajemen Risiko', 'Backtesting']
         },
         {
             kicker: 'AI Exploration',
             title: 'AI-Assisted Workflow',
-            desc: 'Menggunakan Gemini, Claude, dan ChatGPT sebagai partner riset: mempercepat debugging, membandingkan pendekatan arsitektur, dan merapikan dokumentasi.',
+            desc: 'Memakai Gemini, Claude, dan ChatGPT sebagai teman belajar: mempercepat debugging, membandingkan cara penyelesaian, dan merapikan catatan.',
             logos: ['work/1.jpg', 'work/2.jpg', 'work/3.jpg'],
             tags: ['Gemini', 'Claude', 'ChatGPT']
         },
         {
-            kicker: 'Quant Journal',
-            title: 'Risk / Reward Discipline',
-            desc: 'Kerangka kerja sederhana untuk menjaga konsistensi: tentukan risiko per posisi, target minimal 1:2, catat emosi, lalu evaluasi hasil dalam jangka panjang.',
+            kicker: 'Risk Journal',
+            title: 'Disiplin Risiko',
+            desc: 'Kerangka sederhana supaya tetap konsisten: tentukan risiko per posisi, target minimal 1:2, catat emosi, lalu evaluasi hasil dalam jangka panjang.',
             img: 'Unik/trade2.png',
-            tags: ['1:2 RR', 'Journaling', 'Discipline']
+            tags: ['1:2 RR', 'Journaling', 'Disiplin']
         }
     ],
 
@@ -195,7 +201,7 @@ const PORTFOLIO = {
         quote: '"Tidak semua kelelahan tubuh bisa dibicarakan secara lisan, kadang ada seseorang yang menceritakan lelahnya dengan indah petik jarinya."',
         cards: [
             {
-                title: 'Training di Studio',
+                title: 'Latihan di Studio',
                 desc: 'Pemanasan dengan gitar elektrik studio.',
                 img: 'gitar/gitar-1.jpg'
             },
@@ -206,8 +212,8 @@ const PORTFOLIO = {
                 featured: true
             },
             {
-                title: 'Perform On Stage',
-                desc: 'Tampil Lomba Simpho.',
+                title: 'Tampil di Panggung',
+                desc: 'Tampil di Lomba Simpho.',
                 img: 'gitar/gitar-3.jpg'
             }
         ]

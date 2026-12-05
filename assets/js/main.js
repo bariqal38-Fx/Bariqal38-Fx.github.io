@@ -58,6 +58,20 @@
         mount.innerHTML = items.map((skill) => `<span class="chip">${skill}</span>`).join('');
     }
 
+    function renderMotto(motto) {
+        if (!motto) return;
+
+        const quote = $('#aboutMotto');
+        const note = $('#aboutMottoNote');
+
+        if (quote) {
+            const safe = String(motto.text).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+            quote.innerHTML = `“${safe.replace(/measurable risk/i, '<em>measurable risk</em>')}”`;
+        }
+
+        if (note) note.textContent = motto.note;
+    }
+
     /* --------------------------------------------------------------------
        3. RENDER: PROJECTS
        -------------------------------------------------------------------- */
@@ -73,7 +87,7 @@
                     <span class="cover__grid" aria-hidden="true"></span>
                     <i class="bi bi-megaphone-fill cover__icon" aria-hidden="true"></i>
                     <span class="cover__word">SIPADU</span>
-                    <span class="cover__sub">School Complaint System</span>
+                    <span class="cover__sub">Sistem Pengaduan Sekolah</span>
                 </div>`;
         }
 
@@ -91,14 +105,14 @@
         if (item.live && /^https?:/i.test(item.live)) {
             actions.push(`
                 <a class="btn btn--primary btn--sm" href="${item.live}" target="_blank" rel="noopener noreferrer">
-                    Live site <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    Lihat situs <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                 </a>`);
         }
 
         if (item.repo) {
             actions.push(`
                 <a class="btn btn--ghost btn--sm" href="${item.repo}" target="_blank" rel="noopener noreferrer">
-                    Source code
+                    Kode sumber
                 </a>`);
         }
 
@@ -188,7 +202,7 @@
                     <h3 class="cert__title">${item.title}</h3>
                     <p class="cert__desc">${item.desc}</p>
                     <a class="link-arrow" href="${item.link}" target="_blank" rel="noopener noreferrer">
-                        View credential <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        Lihat sertifikat <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                     </a>
                 </div>
             </article>
@@ -486,6 +500,7 @@
     function init() {
         renderStats(PORTFOLIO.stats);
         renderAbout(PORTFOLIO.about);
+        renderMotto(PORTFOLIO.motto);
         renderSkills(PORTFOLIO.skills);
         renderProjects(PORTFOLIO.projects);
         renderLab(PORTFOLIO.lab);

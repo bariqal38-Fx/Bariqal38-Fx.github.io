@@ -11,6 +11,30 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+    let lenis = null;
+
+    /* --------------------------------------------------------------------
+       0. SMOOTH SCROLL (Lenis)
+       -------------------------------------------------------------------- */
+    function initSmoothScroll() {
+        if (reduceMotion || typeof window.Lenis !== 'function') return;
+
+        lenis = new window.Lenis({
+            duration: 1.1,
+            smoothWheel: true,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
+
+        window.__lenis = lenis;
+
+        const loop = (time) => {
+            lenis.raf(time);
+            requestAnimationFrame(loop);
+        };
+
+        requestAnimationFrame(loop);
+    }
+
     const raf = (fn) => {
         let scheduled = false;
         return (...args) => {
@@ -265,13 +289,23 @@
             const offset = header ? header.offsetHeight + 8 : 0;
             const top = Math.max(0, targetY - offset);
 
+            if (lenis) {
+                lenis.scrollTo(top);
+                return;
+            }
+
             window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
         };
 
         window.__smoothScrollTo = (targetY) => {
-            if (typeof targetY === 'number') {
-                window.scrollTo({ top: targetY, behavior: reduceMotion ? 'auto' : 'smooth' });
+            if (typeof targetY !== 'number') return;
+
+            if (lenis) {
+                lenis.scrollTo(targetY);
+                return;
             }
+
+            window.scrollTo({ top: targetY, behavior: reduceMotion ? 'auto' : 'smooth' });
         };
 
         $$('a[href^="#"]').forEach((link) => {
@@ -297,6 +331,7 @@
        INIT
        -------------------------------------------------------------------- */
     function init() {
+        initSmoothScroll();
         initReveal();
         initScrollChrome();
         initScrollSpy();
