@@ -194,6 +194,13 @@ html.js [data-reveal].is-visible {
     transform: none;
 }
 
+/* Hero harus tampil langsung — animasi reveal menunda LCP ~1,6 detik. */
+html.js .hero [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
 /* --------------------------------------------------------------------------
    3. BUTTONS / TAGS / CHIPS / LINKS
    -------------------------------------------------------------------------- */
