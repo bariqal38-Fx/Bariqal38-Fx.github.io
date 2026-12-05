@@ -128,9 +128,9 @@ const PORTFOLIO = {
         {
             kicker: 'Market Study',
             title: 'Belajar Struktur Pasar',
-            desc: 'Mengamati pasar saham, crypto, dan instrumen lain: area demand/supply, konfirmasi breakout, dan penempatan stop loss yang logis. Semua ide diuji dulu di chart sebelum dipakai.',
+            desc: 'Mengamati pasar saham, crypto, dan instrumen lain: arah tren, area penting, serta batas risiko. Setiap ide diuji dulu di chart sebelum dipakai.',
             img: 'Unik/trade3.jpeg',
-            tags: ['Price Action', 'Manajemen Risiko', 'Backtesting']
+            tags: ['Analisis Pasar', 'Manajemen Risiko', 'Uji Data']
         },
         {
             kicker: 'AI Exploration',
@@ -142,9 +142,9 @@ const PORTFOLIO = {
         {
             kicker: 'Risk Journal',
             title: 'Disiplin Risiko',
-            desc: 'Kerangka sederhana supaya tetap konsisten: tentukan risiko per posisi, target minimal 1:2, catat emosi, lalu evaluasi hasil dalam jangka panjang.',
+            desc: 'Kerangka sederhana supaya tetap konsisten: tentukan batas risiko, target yang realistis, catat keputusan, lalu evaluasi hasil dalam jangka panjang.',
             img: 'Unik/trade2.png',
-            tags: ['1:2 RR', 'Journaling', 'Disiplin']
+            tags: ['Rasio Risiko', 'Jurnal', 'Disiplin']
         }
     ],
 
