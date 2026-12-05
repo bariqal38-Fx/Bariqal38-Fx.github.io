@@ -150,36 +150,36 @@ const PORTFOLIO = {
             title: 'Dai Muda',
             year: '2023',
             desc: 'Penghargaan atas kemampuan retorika, penguasaan materi keagamaan, dan penyampaian dakwah bernuansa Islami tingkat regional. Dipublikasikan pada kegiatan IMCO VII oleh SMAN 9 Malang.',
-            img: 'akademik/ser1.png',
-            link: 'akademik/ser1.png'
+            img: 'akademik/ser1.webp',
+            link: 'akademik/ser1.webp'
         },
         {
             title: 'Penulis Nasional',
             year: '2023',
             desc: 'Apresiasi atas dedikasi dan kontribusi aktif dalam bidang literasi nasional melalui Gerakan Sekolah Menulis Buku Nasional (GSMB Nasional) oleh Nyalanesia.',
-            img: 'akademik/ser2.png',
-            link: 'akademik/ser2.png'
+            img: 'akademik/ser2.webp',
+            link: 'akademik/ser2.webp'
         },
         {
             title: 'Kompetensi Menulis',
             year: '2023',
             desc: 'Sertifikat kompetensi yang membuktikan keahlian mengolah kata dan menyusun karya tulis melalui rangkaian pelatihan literasi nasional.',
-            img: 'akademik/ser3.png',
-            link: 'akademik/ser3.png'
+            img: 'akademik/ser3.webp',
+            link: 'akademik/ser3.webp'
         },
         {
             title: 'Akademi Penyair Juara',
             year: '2024',
             desc: 'Kelulusan Workshop 52 Jam Akademi Penyair Juara Nyalanesia. Menegaskan komitmen dalam mengasah bakat kepenyairan dan keterampilan seni sastra.',
-            img: 'akademik/ser4.png',
-            link: 'akademik/ser4.png'
+            img: 'akademik/ser4.webp',
+            link: 'akademik/ser4.webp'
         },
         {
             title: 'Juara I Lomba Dai',
             year: '2025',
             desc: "Penghargaan Juara I Lomba Dai dalam rangka Isra' Mi'raj Nabi Muhammad SAW. Menunjukkan kemampuan public speaking untuk menginspirasi generasi muda.",
-            img: 'akademik/ser5.png',
-            link: 'akademik/ser5.png'
+            img: 'akademik/ser5.webp',
+            link: 'akademik/ser5.webp'
         }
     ],
 

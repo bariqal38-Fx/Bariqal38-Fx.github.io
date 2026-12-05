@@ -1576,6 +1576,80 @@ html.js [data-reveal].is-visible {
 .back-to-top:hover { transform: translateY(-3px); }
 
 /* --------------------------------------------------------------------------
+   13b. 404 PAGE
+   -------------------------------------------------------------------------- */
+.notfound {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) 0 clamp(3rem, 7vw, 5rem);
+    overflow: hidden;
+}
+
+.notfound__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--line-soft) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+    background-size: 90px 90px;
+    mask-image: radial-gradient(ellipse 75% 70% at 40% 45%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 40% 45%, #000 20%, transparent 78%);
+    opacity: .7;
+    pointer-events: none;
+}
+
+.notfound__code {
+    position: absolute;
+    right: -1%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: clamp(10rem, 30vw, 26rem);
+    line-height: .8;
+    letter-spacing: -.02em;
+    color: rgba(255, 255, 255, .035);
+    pointer-events: none;
+    user-select: none;
+}
+
+.notfound__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.notfound__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    line-height: .92;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+}
+
+.notfound__title em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: none;
+    letter-spacing: -.02em;
+}
+
+.notfound__desc {
+    color: var(--muted);
+    max-width: 48ch;
+}
+
+.notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin-top: 2rem;
+}
+
+/* --------------------------------------------------------------------------
    14. KEYFRAMES
    -------------------------------------------------------------------------- */
 @keyframes pulse {
@@ -1651,11 +1725,18 @@ html.js [data-reveal].is-visible {
         backdrop-filter: blur(18px);
         border-bottom: 1px solid var(--line);
         opacity: 0;
+        visibility: hidden;
         transform: translateY(-10px);
         pointer-events: none;
-        transition: opacity .25s ease, transform .25s var(--ease);
+        transition: opacity .25s ease, transform .25s var(--ease), visibility .25s;
     }
-    .nav.is-open { opacity: 1; transform: none; pointer-events: auto; }
+    .nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+        transition: opacity .25s ease, transform .25s var(--ease), visibility 0s;
+    }
 
     .nav-link { width: 100%; padding: .8rem 0; font-size: .8rem; }
     .nav-link::after { display: none; }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bariqal38-fx.github.io/sitemap.xml

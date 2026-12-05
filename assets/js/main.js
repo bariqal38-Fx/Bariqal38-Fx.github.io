@@ -327,19 +327,79 @@
         const nav = $('#navMenu');
 
         if (toggle && nav) {
-            const setOpen = (open) => {
+            const main = $('#main');
+            const footer = $('.site-footer');
+            let lastFocused = null;
+
+            const focusables = () => [toggle, ...$$('a', nav)]
+                .filter((el) => el && el.offsetParent !== null);
+
+            const setOpen = (open, restoreFocus = false) => {
+                const wasOpen = nav.classList.contains('is-open');
+
                 nav.classList.toggle('is-open', open);
                 toggle.classList.toggle('is-open', open);
                 toggle.setAttribute('aria-expanded', String(open));
                 toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
                 document.body.classList.toggle('nav-open', open);
+
+                if (open && !wasOpen) lastFocused = document.activeElement;
+
+                if (main) main.inert = open;
+                if (footer) footer.inert = open;
+
+                if (open) {
+                    requestAnimationFrame(() => {
+                        const first = $('a', nav);
+                        if (first) first.focus();
+                    });
+                } else if (restoreFocus) {
+                    const target = lastFocused && lastFocused !== document.body && typeof lastFocused.focus === 'function'
+                        ? lastFocused
+                        : toggle;
+                    target.focus();
+                }
             };
 
-            toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
-            $$('a', nav).forEach((link) => link.addEventListener('click', () => setOpen(false)));
+            toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open'), true));
+
+            $$('a', nav).forEach((link) => link.addEventListener('click', () => {
+                setOpen(false);
+
+                // Pindahkan fokus ke section tujuan, bukan ke link yang sudah tersembunyi.
+                const id = link.getAttribute('href');
+                if (!id || !id.startsWith('#')) return;
+
+                const target = document.querySelector(id);
+                if (!target) return;
+
+                target.setAttribute('tabindex', '-1');
+                requestAnimationFrame(() => target.focus({ preventScroll: true }));
+            }));
 
             document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape') setOpen(false);
+                if (!nav.classList.contains('is-open')) return;
+
+                if (event.key === 'Escape') {
+                    setOpen(false, true);
+                    return;
+                }
+
+                if (event.key !== 'Tab') return;
+
+                const items = focusables();
+                if (!items.length) return;
+
+                const first = items[0];
+                const last = items[items.length - 1];
+
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
             });
 
             // Tap di luar menu menutup menu.
@@ -347,6 +407,11 @@
                 if (!nav.classList.contains('is-open')) return;
                 if (event.target.closest('.site-header')) return;
                 setOpen(false);
+            });
+
+            // Kalau layar dibesarkan ke desktop, tutup menu mobile.
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 860 && nav.classList.contains('is-open')) setOpen(false);
             });
         }
 

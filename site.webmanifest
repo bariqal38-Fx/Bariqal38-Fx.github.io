@@ -1,0 +1,31 @@
+{
+    "name": "Alif Bariq — Software & AI Portfolio",
+    "short_name": "Alif Bariq",
+    "description": "Portfolio Alif Bariq Al-Qalbi — software engineering, eksplorasi AI, dan analisis pasar finansial.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#0a0a0a",
+    "theme_color": "#0a0a0a",
+    "lang": "id",
+    "icons": [
+        {
+            "src": "/img/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "/img/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/img/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
