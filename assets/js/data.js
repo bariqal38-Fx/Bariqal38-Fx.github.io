@@ -42,18 +42,18 @@ const PORTFOLIO = {
     about: [
         {
             icon: 'bi-code-slash',
-            title: 'Web Development',
-            desc: 'Masih tahap belajar membangun web: HTML, CSS, JavaScript, lalu PHP dan database. Fokusnya bikin tampilan yang rapi, cepat, dan gampang dipakai.'
-        },
-        {
-            icon: 'bi-cpu',
-            title: 'AI Exploration',
-            desc: 'Memakai AI sebagai teman belajar: bantu riset, cari error, dan memahami kode. Bukan untuk menggantikan proses berpikir, tapi mempercepat belajar.'
+            title: 'The Vibe Coder',
+            desc: 'Saya menyebut diri saya vibe coder, bukan programmer. Gelar programmer butuh perjalanan panjang, sementara saya masih di tahap belajar memahami struktur kode dan database dengan bantuan AI sebagai mentor. Setiap baris kode yang dihasilkan AI saya bedah artinya agar saya benar-benar paham cara kerja sebuah sistem.'
         },
         {
             icon: 'bi-graph-up-arrow',
-            title: 'Financial Markets',
-            desc: 'Mengamati pasar saham, crypto, dan instrumen lain dengan cara yang terukur. Belajar manajemen risiko dan mencatat keputusan, bukan mengejar hasil instan.'
+            title: 'Financial Market Enthusiast',
+            desc: 'Mulai mendalami saham, crypto, forex, obligasi, dan reksa dana. Tujuannya jelas: saya tidak ingin selamanya dipimpin, melainkan ingin memegang kendali penuh atas keuangan pribadi dan membangun fund sendiri di masa depan.'
+        },
+        {
+            icon: 'bi-music-note-beamed',
+            title: 'Music as an Outlet',
+            desc: 'Bermain alat musik adalah cara saya melepas penat. Tidak perlu menjadi expert untuk menikmatinya, karena bagi saya, musik adalah bahasa kedua ketika kata-kata tak lagi cukup untuk meluapkan isi kepala.'
         }
     ],
 
