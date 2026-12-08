@@ -1,0 +1,344 @@
+/* ==========================================================================
+   ALIF BARIQ — MOTION LAYER
+   Lapisan animasi & interaksi tambahan (tidak mengubah isi/konten).
+   Dimuat setelah style.css. Semua efek tunduk pada prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+    --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+html.motion { scroll-behavior: smooth; }
+
+/* --------------------------------------------------------------------------
+   1. CURSOR KUSTOM
+   -------------------------------------------------------------------------- */
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10002;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: 50%;
+    will-change: transform;
+}
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    box-shadow: 0 0 14px rgba(215, 255, 62, .8);
+    transition: opacity .3s ease, scale .2s ease;
+}
+
+.cursor-ring {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(215, 255, 62, .55);
+    background: rgba(215, 255, 62, .02);
+    transition:
+        width .35s var(--ease-out),
+        height .35s var(--ease-out),
+        background .3s ease,
+        border-color .3s ease,
+        opacity .3s ease,
+        scale .2s ease;
+}
+
+.cursor-label {
+    font-family: var(--font-mono);
+    font-size: .58rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #0a0a0a;
+    opacity: 0;
+    transform: scale(.7);
+    transition: opacity .25s ease, transform .25s var(--ease-out);
+    white-space: nowrap;
+}
+
+.cursor-ring[data-mode="link"] {
+    width: 54px;
+    height: 54px;
+    border-color: rgba(215, 255, 62, .9);
+    background: rgba(215, 255, 62, .08);
+}
+
+.cursor-ring[data-mode="view"] {
+    width: 82px;
+    height: 82px;
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 10px 40px -12px rgba(215, 255, 62, .7);
+}
+.cursor-ring[data-mode="view"] .cursor-label {
+    opacity: 1;
+    transform: none;
+}
+
+body.cursor-press .cursor-ring { scale: .86; }
+
+body.cursor-on a,
+body.cursor-on button,
+body.cursor-on .project,
+body.cursor-on .cert,
+body.cursor-on .lab-card,
+body.cursor-on .hobby-card,
+body.cursor-on .tag,
+body.cursor-on .chip { cursor: none; }
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-dot,
+    .cursor-ring { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO INTRO (sekali per sesi, dari script head)
+   -------------------------------------------------------------------------- */
+@keyframes heroRise {
+    from { opacity: 0; transform: translate3d(0, .55em, 0) skewY(1.2deg); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translate3d(0, 26px, 0); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes heroScaleIn {
+    from { opacity: 0; scale: .93; filter: blur(8px); }
+    to   { opacity: 1; scale: 1; filter: blur(0); }
+}
+
+@keyframes heroBadgeIn {
+    from { opacity: 0; rotate: -70deg; scale: .6; }
+    to   { opacity: 1; rotate: 0deg; scale: 1; }
+}
+
+html.intro .hero .hero-title__line {
+    animation: heroRise .95s var(--ease-out) both;
+}
+html.intro .hero .hero-title__line:nth-child(1) { animation-delay: .10s; }
+html.intro .hero .hero-title__line:nth-child(2) { animation-delay: .20s; }
+
+html.intro .hero .eyebrow       { animation: heroFadeUp .8s var(--ease-out) .02s both; }
+html.intro .hero .hero-role     { animation: heroFadeUp .8s var(--ease-out) .38s both; }
+html.intro .hero .hero-desc     { animation: heroFadeUp .8s var(--ease-out) .46s both; }
+html.intro .hero .hero-actions  { animation: heroFadeUp .8s var(--ease-out) .54s both; }
+html.intro .hero .hero-stats    { animation: heroFadeUp .8s var(--ease-out) .62s both; }
+html.intro .hero .scroll-hint   { animation: heroFadeUp .8s var(--ease-out) .8s both; }
+
+html.intro .hero .portrait {
+    animation: heroScaleIn 1.15s var(--ease-out) .16s both;
+}
+html.intro .hero .code-card {
+    animation: heroScaleIn 1s var(--ease-out) .55s both;
+}
+html.intro .hero .hero-badge {
+    animation: heroBadgeIn 1s var(--ease-spring) .5s both;
+}
+
+/* --------------------------------------------------------------------------
+   3. JUDUL: MASKED WORD REVEAL
+   -------------------------------------------------------------------------- */
+html.js .section-title.split-title,
+html.js .section-title.split-title.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+.split-title .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding: 0 .015em .22em;
+    margin: 0 -.015em -.22em;
+}
+
+.split-title .word > span {
+    display: inline-block;
+    transform: translate3d(0, 112%, 0) rotate(3deg);
+    opacity: 0;
+    transition:
+        transform .9s var(--ease-out),
+        opacity .55s ease;
+    transition-delay: calc(var(--i, 0) * 45ms);
+    will-change: transform;
+}
+
+.split-title.is-visible .word > span {
+    transform: none;
+    opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   4. STAGGER UNTUK KARTU
+   -------------------------------------------------------------------------- */
+html.js .reveal {
+    transition-delay: var(--stagger, 0ms);
+}
+
+/* --------------------------------------------------------------------------
+   5. SKILL CHIPS
+   -------------------------------------------------------------------------- */
+html.motion .skills .chip {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(.96);
+    transition: opacity .5s var(--ease-out), transform .5s var(--ease-out), color .2s ease, border-color .2s ease, background .2s ease;
+    transition-delay: calc(var(--i, 0) * 32ms);
+}
+html.motion .skills.is-in .chip {
+    opacity: 1;
+    transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   6. KICKER: GARIS ANIMASI
+   -------------------------------------------------------------------------- */
+.kicker::before {
+    content: "";
+    display: inline-block;
+    width: 26px;
+    height: 1px;
+    margin-right: .65rem;
+    vertical-align: middle;
+    background: currentColor;
+    transform-origin: left center;
+}
+html.js .kicker[data-reveal]::before {
+    transform: scaleX(0);
+    transition: transform .7s var(--ease-out) .15s;
+}
+html.js .kicker[data-reveal].is-visible::before {
+    transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   7. TOMBOL: SHEEN + MAGNETIK
+   -------------------------------------------------------------------------- */
+.btn--primary {
+    background-image: linear-gradient(115deg, var(--accent) 0%, #f2ffb4 45%, var(--accent) 62%);
+    background-size: 230% 100%;
+    background-position: 0% 0%;
+    transition: transform .25s var(--ease), background-position .7s var(--ease-out), box-shadow .25s ease, color .25s ease;
+}
+.btn--primary:hover { background-position: 100% 0%; }
+
+.magnetic { will-change: transform; }
+
+/* --------------------------------------------------------------------------
+   8. SPOTLIGHT DI KARTU
+   -------------------------------------------------------------------------- */
+.spotlight { position: relative; isolation: isolate; }
+
+.spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(215, 255, 62, .10), transparent 62%);
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Konten kartu tetap di atas spotlight */
+.project > *,
+.cert > *,
+.lab-card > * { position: relative; z-index: 2; }
+
+/* --------------------------------------------------------------------------
+   9. PARALLAX GAMBAR (pakai properti translate agar tidak bentrok hover)
+   --------------------------------------------------------------------------
+   Hanya foto yang diberi parallax. Screenshot UI (project, chart lab,
+   sertifikat) dibiarkan utuh supaya tidak terpotong.
+   -------------------------------------------------------------------------- */
+.hobby-card img {
+    scale: 1.06;
+    transition: scale .8s var(--ease);
+    will-change: translate;
+}
+.hobby-card:hover img { transform: none; scale: 1.12; }
+
+/* --------------------------------------------------------------------------
+   10. DETAIL GERAK
+   -------------------------------------------------------------------------- */
+@keyframes floaty {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -10px; }
+}
+
+.hobby-feature__media img {
+    animation: floaty 6.5s ease-in-out infinite;
+}
+
+@keyframes drift {
+    0%   { translate: 0 0; scale: 1; }
+    100% { translate: 4% -6%; scale: 1.15; }
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    left: -12%;
+    bottom: -35%;
+    width: min(760px, 70vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(215, 255, 62, .10), transparent 62%);
+    filter: blur(40px);
+    animation: drift 18s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* Judul proyek ikut menyala saat kartu disentuh */
+.project__title,
+.lab-card__title,
+.cert__title { transition: color .3s ease; }
+.project:hover .project__title,
+.lab-card:hover .lab-card__title { color: var(--accent); }
+
+/* Zoom badge sertifikat */
+.cert:hover .cert__zoom { transform: none; }
+
+/* --------------------------------------------------------------------------
+   11. HEADER / LINK DETAIL
+   -------------------------------------------------------------------------- */
+.header-cta i { transition: transform .3s var(--ease-out); }
+.header-cta:hover i { transform: translate(2px, -2px); }
+
+.contact-links a i { transition: transform .3s var(--ease-out); }
+
+/* --------------------------------------------------------------------------
+   12. FORM FOKUS
+   -------------------------------------------------------------------------- */
+.form-control {
+    transition: border-color .2s ease, box-shadow .25s ease, background .25s ease;
+}
+.form-control:focus {
+    background: #0d0d10;
+    box-shadow: 0 0 0 3px rgba(215, 255, 62, .12), 0 0 34px -10px rgba(215, 255, 62, .45);
+}
+
+/* --------------------------------------------------------------------------
+   13. MATIKAN SEMUA SAAT REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .split-title .word > span,
+    html.motion .skills .chip {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .hobby-feature__media img,
+    .hero::before { animation: none; }
+    .cursor-dot,
+    .cursor-ring { display: none; }
+}

@@ -32,7 +32,22 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
-    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="assets/css/motion.css">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+
+            // Animasi pembuka hanya sekali per sesi, dan tidak untuk reduced-motion.
+            try {
+                var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!reduce && !sessionStorage.getItem('ab-intro')) {
+                    d.classList.add('intro');
+                    sessionStorage.setItem('ab-intro', '1');
+                }
+            } catch (e) { /* private mode / storage diblokir — abaikan */ }
+        })();
+    </script>
 </head>
 
 <body>
@@ -356,5 +371,6 @@
     <script defer src="assets/js/data.js"></script>
     <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/animations.js"></script>
+    <script defer src="assets/js/motion.js"></script>
 </body>
 </html>
