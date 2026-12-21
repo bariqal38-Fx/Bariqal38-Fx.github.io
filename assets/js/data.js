@@ -6,9 +6,15 @@
 
    Struktur project:
      {
-       title, year, category, desc,
-       img     : 'path/gambar.jpg'   (opsional)
-       cover   : 'sipadu' | 'portfolio' (cover CSS kalau tanpa gambar)
+       title, year, category, desc,   (desc = 1 kalimat untuk kartu)
+       descLong  : 'penjelasan lengkap (tampil di modal video)'   (opsional)
+       img       : 'path/gambar.jpg'   (opsional)
+       cover     : 'sipadu' | 'portfolio' (cover CSS kalau tanpa gambar)
+       video     : 'ID_ATAU_URL_YOUTUBE'  (opsional — kalau diisi, dipakai lebih dulu)
+       videoFile : 'work/videos/demo.mp4' (video lokal kalau belum ada YouTube)
+       videoDuration: '0:32'           (label durasi di tombol)
+       galleryLabel: 'ERD, DFD & mockup' (label tombol galeri, opsional)
+       gallery   : [{ title, img, caption }]  (ERD / DFD / flowchart / mockup)
        badge, stack: ['React', 'PHP'],
        live, repo, featured: true/false,
        metrics: [{ k: 'Login', v: 'HttpOnly' }]
@@ -72,8 +78,17 @@ const PORTFOLIO = {
             title: 'Finance Journal Pro',
             year: '2026',
             category: 'Aplikasi Web Full-Stack',
-            desc: 'Aplikasi jurnal keuangan pribadi dengan panel admin. Mencatat pemasukan & pengeluaran (teks maupun suara), menghitung rasio keuangan, dan mengekspor mutasi ke CSV. Login memakai cookie HttpOnly, data tiap pengguna dipisah dari server, dan halaman admin dibatasi role.',
+            desc: 'Aplikasi jurnal keuangan pribadi full-stack untuk mencatat pemasukan dan pengeluaran lewat teks maupun suara, lengkap dengan rasio keuangan, ekspor CSV, dan panel admin.',
+            descLong: 'Aplikasi jurnal keuangan pribadi dengan panel admin. Mencatat pemasukan & pengeluaran (teks maupun suara), menghitung rasio keuangan, dan mengekspor mutasi ke CSV. Login memakai cookie HttpOnly, data tiap pengguna dipisah dari server, dan halaman admin dibatasi role.',
             img: 'work/finance-journal-pro.png',
+            video: '', // isi ID / URL YouTube setelah upload — dipakai lebih dulu daripada videoFile
+            videoFile: 'work/videos/finance-journal-pro.mp4',
+            videoDuration: '0:32',
+            gallery: [
+                { title: 'ERD', img: 'work/diagrams/finance-erd.png', caption: 'Entity Relationship Diagram — tabel users, daftar_akun, dan transactions beserta relasinya (PostgreSQL).' },
+                { title: 'DFD Level 0', img: 'work/diagrams/finance-dfd-level0.png', caption: 'Diagram Konteks — aliran data antara Pengguna, Admin, dan Sistem Jurnal Keuangan.' },
+                { title: 'DFD Level 1', img: 'work/diagrams/finance-dfd-level1.png', caption: 'DFD Level 1 — daftar & login, catat pemasukan/pengeluaran, lihat jurnal pribadi, dan monitoring admin.' }
+            ],
             badge: 'Unggulan',
             stack: ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Neon', 'Tailwind CSS'],
             metrics: [
@@ -89,8 +104,17 @@ const PORTFOLIO = {
             title: 'Absensi Kelas',
             year: '2026',
             category: 'Aplikasi Absensi Sekolah',
-            desc: 'Sistem absensi satu kelas yang dibangun mengikuti PRD: tiga peran (admin, guru, siswa), pencatatan status H/I/S/A per sesi pertemuan, unggah surat izin atau sakit dengan verifikasi admin yang otomatis menyinkronkan absensi, rekap kehadiran bulanan, dan ekspor CSV.',
+            desc: 'Sistem absensi kelas sesuai PRD dengan tiga peran (admin, guru, siswa) untuk mencatat kehadiran per sesi, memverifikasi surat izin atau sakit, dan merekap kehadiran bulanan ke CSV.',
+            descLong: 'Sistem absensi satu kelas yang dibangun mengikuti PRD: tiga peran (admin, guru, siswa), pencatatan status H/I/S/A per sesi pertemuan, unggah surat izin atau sakit dengan verifikasi admin yang otomatis menyinkronkan absensi, rekap kehadiran bulanan, dan ekspor CSV.',
             img: 'work/absensi-kelas.png',
+            video: '', // isi ID / URL YouTube setelah upload — dipakai lebih dulu daripada videoFile
+            videoFile: 'work/videos/absensi-kelas.mp4',
+            videoDuration: '0:39',
+            gallery: [
+                { title: 'ERD', img: 'work/diagrams/absensi-erd.png', caption: 'Entity Relationship Diagram — 8 tabel: pengguna, siswa, guru, mata_pelajaran, sesi_pertemuan, status_kehadiran, absensi, dan surat_izin.' },
+                { title: 'DFD Level 0', img: 'work/diagrams/absensi-dfd-level0.png', caption: 'Diagram Konteks — aliran data antara Siswa, Guru, Admin, dan Sistem Absensi Kelas.' },
+                { title: 'DFD Level 1', img: 'work/diagrams/absensi-dfd-level1.png', caption: 'DFD Level 1 — 7 proses (autentikasi, data master, sesi, absensi, surat izin, verifikasi, laporan) dan 9 data store.' }
+            ],
             badge: 'Sesuai PRD · Node.js',
             stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Drizzle', 'Tailwind CSS'],
             metrics: [
@@ -106,8 +130,17 @@ const PORTFOLIO = {
             title: 'Company Profile — PT Contoh Jaya',
             year: '2026',
             category: 'Tugas Guru Tamu · Full-Stack',
-            desc: 'Website company profile interaktif yang dibangun pada sesi Guru Tamu: halaman profil perusahaan modern dengan Tailwind CSS, sistem registrasi dan login (hash bcrypt), serta REST API Express.js + Prisma ORM + MySQL untuk mengelola layanan perusahaan secara dinamis melalui panel admin.',
+            desc: 'Website company profile interaktif hasil tugas Guru Tamu yang menampilkan profil dan layanan perusahaan secara dinamis lewat REST API Express.js, Prisma ORM, dan MySQL.',
+            descLong: 'Website company profile interaktif yang dibangun pada sesi Guru Tamu: halaman profil perusahaan modern dengan Tailwind CSS, sistem registrasi dan login (hash bcrypt), serta REST API Express.js + Prisma ORM + MySQL untuk mengelola layanan perusahaan secara dinamis melalui panel admin.',
             img: 'work/company-profile.png',
+            video: '', // isi ID / URL YouTube setelah upload — dipakai lebih dulu daripada videoFile
+            videoFile: 'work/videos/company-profile.mp4',
+            videoDuration: '0:43',
+            gallery: [
+                { title: 'ERD', img: 'work/diagrams/company-profile-erd.png', caption: 'Entity Relationship Diagram — skema Prisma: tabel users (akun) dan services (layanan perusahaan) di MySQL.' },
+                { title: 'DFD Level 0', img: 'work/diagrams/company-profile-dfd-level0.png', caption: 'Diagram Konteks — aliran data antara Pengunjung, Admin, dan Sistem Company Profile PT Contoh Jaya.' },
+                { title: 'DFD Level 1', img: 'work/diagrams/company-profile-dfd-level1.png', caption: 'DFD Level 1 — autentikasi, kelola layanan (CRUD /api/services), tampilkan profil & layanan, dan terima pesan kontak.' }
+            ],
             badge: 'Guru Tamu · Express + Prisma',
             stack: ['Express.js', 'Node.js', 'Prisma', 'MySQL', 'bcryptjs', 'Tailwind CSS'],
             metrics: [
@@ -123,8 +156,19 @@ const PORTFOLIO = {
             title: 'SIPADU',
             year: '2026',
             category: 'Sistem Pengaduan Sekolah',
-            desc: 'Sistem pengaduan siswa berbasis web untuk menyampaikan aspirasi sarana, kebersihan, keamanan, dan layanan akademik. Dilengkapi login Google OAuth, multi-bahasa, lampiran gambar/PDF, dashboard admin, serta alur tanggapan dan umpan balik.',
-            cover: 'sipadu',
+            desc: 'Sistem pengaduan siswa berbasis web untuk menyampaikan aspirasi seputar sarana, kebersihan, keamanan, dan layanan akademik, dilengkapi login Google, multi-bahasa, lampiran, dan dashboard admin.',
+            descLong: 'Sistem pengaduan siswa berbasis web untuk menyampaikan aspirasi sarana, kebersihan, keamanan, dan layanan akademik. Dilengkapi login Google OAuth, multi-bahasa, lampiran gambar/PDF, dashboard admin, serta alur tanggapan dan umpan balik.',
+            img: 'work/sipadu.png',
+            video: '', // isi ID / URL YouTube setelah upload — dipakai lebih dulu daripada videoFile
+            videoFile: 'work/videos/sipadu.mp4',
+            videoDuration: '0:34',
+            galleryLabel: 'ERD, flowchart & mockup',
+            gallery: [
+                { title: 'ERD', img: 'work/diagrams/sipadu-erd.png', caption: 'Entity Relationship Diagram — lima tabel: USERS, KATEGORI, PENGADUAN, TANGGAPAN, dan UMPAN_BALIK.' },
+                { title: 'Flowchart Pengaduan', img: 'work/diagrams/sipadu-flowchart-pengaduan.png', caption: 'Flowchart alur siswa mengirim pengaduan sampai pengaduan ditindaklanjuti.' },
+                { title: 'Flowchart Admin', img: 'work/diagrams/sipadu-flowchart-admin.png', caption: 'Flowchart alur admin menangani pengaduan dan memperbarui status penanganan.' },
+                { title: 'Mockup UI', img: 'work/diagrams/sipadu-mockup.png', caption: 'Mockup UI & design system SIPADU — palet warna, tipografi, komponen, hero, dan wireframe halaman.' }
+            ],
             badge: 'PHP · MySQL',
             stack: ['PHP', 'MySQL', 'Bootstrap', 'OAuth 2.0'],
             metrics: [
@@ -140,7 +184,8 @@ const PORTFOLIO = {
             title: 'Portfolio v3',
             year: '2026',
             category: 'Website Pribadi',
-            desc: 'Website yang sedang Anda lihat. Dibangun tanpa framework, dengan HTML semantik, CSS modern, animasi ringan, dan konten yang dipisahkan ke satu file data. Didesain untuk cepat, aksesibel, dan mudah diperbarui.',
+            desc: 'Website portofolio pribadi tanpa framework yang menampilkan karya, sertifikat, hobi, dan kontak dengan HTML semantik, CSS modern, serta konten yang dipisah ke satu file data.',
+            descLong: 'Website yang sedang Anda lihat. Dibangun tanpa framework, dengan HTML semantik, CSS modern, animasi ringan, dan konten yang dipisahkan ke satu file data. Didesain untuk cepat, aksesibel, dan mudah diperbarui.',
             cover: 'portfolio',
             badge: 'HTML · CSS · JS',
             stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],

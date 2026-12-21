@@ -75,32 +75,62 @@
     /* --------------------------------------------------------------------
        3. RENDER: PROJECTS
        -------------------------------------------------------------------- */
-    function projectMedia(item) {
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    function projectMedia(item, index) {
+        let media;
+
         if (item.img) {
             const loading = item.featured ? 'eager' : 'lazy';
-            return `<img src="${item.img}" alt="Tampilan ${item.title}" loading="${loading}" decoding="async">`;
-        }
-
-        if (item.cover === 'sipadu') {
-            return `
+            media = `<img src="${item.img}" alt="Tampilan ${esc(item.title)}" loading="${loading}" decoding="async">`;
+        } else if (item.cover === 'sipadu') {
+            media = `
                 <div class="cover cover--sipadu">
                     <span class="cover__grid" aria-hidden="true"></span>
                     <i class="bi bi-megaphone-fill cover__icon" aria-hidden="true"></i>
                     <span class="cover__word">SIPADU</span>
                     <span class="cover__sub">Sistem Pengaduan Sekolah</span>
                 </div>`;
+        } else {
+            media = `
+                <div class="cover cover--portfolio">
+                    <span class="cover__word">AB<span>.</span></span>
+                    <span class="cover__sub">Portfolio v3</span>
+                    <span class="cover__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>`;
         }
 
-        return `
-            <div class="cover cover--portfolio">
-                <span class="cover__word">AB<span>.</span></span>
-                <span class="cover__sub">Portfolio v3</span>
-                <span class="cover__lines" aria-hidden="true"><i></i><i></i><i></i></span>
-            </div>`;
+        // Tombol putar di atas gambar kalau proyek punya video (YouTube atau file lokal).
+        if (item.video || item.videoFile) {
+            const duration = item.videoDuration ? ` <em>${esc(item.videoDuration)}</em>` : '';
+            media += `
+                <button class="project__play" type="button" data-open-video="${index}" aria-haspopup="dialog" aria-label="Putar video demo ${esc(item.title)}">
+                    <span class="project__play-icon"><i class="bi bi-play-fill" aria-hidden="true"></i></span>
+                    <span class="project__play-text">Video demo${duration}</span>
+                </button>`;
+        }
+
+        return media;
     }
 
-    function projectActions(item) {
+    function projectActions(item, index) {
         const actions = [];
+
+        if (item.video || item.videoFile) {
+            actions.push(`
+                <button class="btn btn--video btn--sm" type="button" data-open-video="${index}" aria-haspopup="dialog">
+                    <i class="bi bi-play-fill" aria-hidden="true"></i> Video demo${item.videoDuration ? ` <span class="btn__meta">${esc(item.videoDuration)}</span>` : ''}
+                </button>`);
+        }
+
+        if (Array.isArray(item.gallery) && item.gallery.length) {
+            actions.push(`
+                <button class="btn btn--ghost btn--sm" type="button" data-open-gallery="${index}" aria-haspopup="dialog">
+                    <i class="bi bi-diagram-3" aria-hidden="true"></i> ${esc(item.galleryLabel || 'ERD, DFD & mockup')} <span class="btn__count">${item.gallery.length}</span>
+                </button>`);
+        }
 
         if (item.live && /^https?:/i.test(item.live)) {
             actions.push(`
@@ -123,10 +153,10 @@
         const mount = $('#projectGrid');
         if (!mount) return;
 
-        mount.innerHTML = items.map((item) => `
+        mount.innerHTML = items.map((item, index) => `
             <article class="project${item.featured ? ' project--featured' : ''} reveal">
                 <div class="project__media">
-                    ${projectMedia(item)}
+                    ${projectMedia(item, index)}
                     <span class="project__badge">${item.badge || item.category}</span>
                 </div>
 
@@ -150,7 +180,7 @@
                         ${item.stack.map((tech) => `<span class="tag">${tech}</span>`).join('')}
                     </div>
 
-                    ${projectActions(item)}
+                    ${projectActions(item, index)}
                 </div>
             </article>
         `).join('');
@@ -495,6 +525,230 @@
     }
 
     /* --------------------------------------------------------------------
+       11. MODAL: VIDEO DEMO + GALERI DIAGRAM
+       -------------------------------------------------------------------- */
+    function getYouTubeId(value) {
+        if (!value) return '';
+        const raw = String(value).trim();
+        if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
+
+        try {
+            const url = new URL(raw, window.location.href);
+            const host = url.hostname.replace(/^www\./, '');
+            if (host === 'youtu.be') return url.pathname.split('/').filter(Boolean)[0] || '';
+            if (host === 'youtube.com' || host === 'youtube-nocookie.com' || host === 'm.youtube.com') {
+                const v = url.searchParams.get('v');
+                if (v) return v;
+                const match = url.pathname.match(/\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/);
+                if (match) return match[1];
+            }
+        } catch (error) { /* bukan URL valid — abaikan */ }
+
+        return '';
+    }
+
+    function initModals() {
+        const videoModal = $('#videoModal');
+        const galleryModal = $('#galleryModal');
+        const grid = $('#projectGrid');
+
+        const lockScroll = () => {
+            const anyOpen = Boolean((videoModal && videoModal.open) || (galleryModal && galleryModal.open));
+            document.documentElement.classList.toggle('modal-open', anyOpen);
+
+            if (window.__lenis) {
+                if (anyOpen && typeof window.__lenis.stop === 'function') window.__lenis.stop();
+                if (!anyOpen && typeof window.__lenis.start === 'function') window.__lenis.start();
+            }
+        };
+
+        const openDialog = (dialog) => {
+            if (!dialog) return;
+            if (typeof dialog.showModal === 'function') {
+                if (!dialog.open) dialog.showModal();
+            } else {
+                dialog.setAttribute('open', '');
+            }
+            lockScroll();
+        };
+
+        const closeDialog = (dialog) => {
+            if (!dialog || !dialog.open) return;
+            if (typeof dialog.close === 'function') {
+                dialog.close();
+            } else {
+                dialog.removeAttribute('open');
+                lockScroll();
+            }
+        };
+
+        /* ---------- Video demo ---------- */
+        const openVideo = (index) => {
+            const item = PORTFOLIO.projects[index];
+            if (!item || !videoModal) return;
+
+            const player = $('#videoPlayer', videoModal);
+            const title = $('#videoTitle', videoModal);
+            const desc = $('#videoDesc', videoModal);
+            const ytLink = $('#videoYouTube', videoModal);
+            const ytId = getYouTubeId(item.video);
+
+            if (title) title.textContent = item.title;
+            if (desc) desc.textContent = item.descLong || item.desc || '';
+
+            if (player) {
+                if (ytId) {
+                    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(ytId)}?autoplay=1&rel=0" title="Video demo ${esc(item.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+                } else if (item.videoFile) {
+                    const poster = item.img ? ` poster="${esc(item.img)}"` : '';
+                    player.innerHTML = `<video controls autoplay playsinline preload="metadata"${poster} src="${esc(item.videoFile)}"><p>Browser Anda tidak mendukung pemutar video. <a href="${esc(item.videoFile)}">Unduh video demo</a>.</p></video>`;
+                } else {
+                    player.innerHTML = '';
+                }
+            }
+
+            if (ytLink) {
+                if (ytId) {
+                    ytLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`;
+                    ytLink.hidden = false;
+                } else {
+                    ytLink.hidden = true;
+                }
+            }
+
+            openDialog(videoModal);
+
+            const video = player ? player.querySelector('video') : null;
+            if (video) {
+                const attempt = video.play();
+                if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+            }
+        };
+
+        /* ---------- Galeri ERD / DFD / mockup ---------- */
+        const gallery = { items: [], index: 0, project: null };
+
+        const renderGallery = () => {
+            if (!galleryModal || !gallery.items.length) return;
+            const current = gallery.items[gallery.index];
+            if (!current) return;
+
+            $$('.gallery-tab', galleryModal).forEach((tab, i) => {
+                tab.setAttribute('aria-pressed', String(i === gallery.index));
+            });
+
+            const img = $('#galleryImg', galleryModal);
+            if (img) {
+                img.src = current.img;
+                img.alt = `${current.title} — ${gallery.project ? gallery.project.title : 'proyek'}`;
+            }
+
+            const caption = $('#galleryCaption', galleryModal);
+            if (caption) caption.textContent = current.caption || '';
+
+            const count = $('#galleryCount', galleryModal);
+            if (count) count.textContent = `${gallery.index + 1} / ${gallery.items.length}`;
+
+            const full = $('#galleryFull', galleryModal);
+            if (full) full.href = current.img;
+
+            const prev = $('#galleryPrev', galleryModal);
+            const next = $('#galleryNext', galleryModal);
+            const single = gallery.items.length < 2;
+            if (prev) prev.hidden = single;
+            if (next) next.hidden = single;
+        };
+
+        const stepGallery = (delta) => {
+            if (!gallery.items.length) return;
+            gallery.index = (gallery.index + delta + gallery.items.length) % gallery.items.length;
+            renderGallery();
+        };
+
+        const openGallery = (index) => {
+            const item = PORTFOLIO.projects[index];
+            if (!item || !galleryModal || !Array.isArray(item.gallery) || !item.gallery.length) return;
+
+            gallery.items = item.gallery;
+            gallery.index = 0;
+            gallery.project = item;
+
+            const title = $('#galleryTitle', galleryModal);
+            if (title) title.textContent = item.title;
+
+            const tabs = $('#galleryTabs', galleryModal);
+            if (tabs) {
+                tabs.innerHTML = item.gallery.map((entry, i) => `
+                    <button class="gallery-tab" type="button" aria-pressed="${i === 0}" data-gallery-index="${i}">${esc(entry.title)}</button>
+                `).join('');
+            }
+
+            renderGallery();
+            openDialog(galleryModal);
+        };
+
+        /* ---------- Event delegation ---------- */
+        if (grid) {
+            grid.addEventListener('click', (event) => {
+                const videoBtn = event.target.closest('[data-open-video]');
+                if (videoBtn) {
+                    openVideo(Number(videoBtn.dataset.openVideo));
+                    return;
+                }
+
+                const galleryBtn = event.target.closest('[data-open-gallery]');
+                if (galleryBtn) openGallery(Number(galleryBtn.dataset.openGallery));
+            });
+        }
+
+        if (videoModal) {
+            videoModal.addEventListener('click', (event) => {
+                if (event.target === videoModal || event.target.closest('[data-close-modal]')) closeDialog(videoModal);
+            });
+            videoModal.addEventListener('close', () => {
+                const player = $('#videoPlayer', videoModal);
+                if (player) player.innerHTML = '';
+                lockScroll();
+            });
+        }
+
+        if (galleryModal) {
+            galleryModal.addEventListener('click', (event) => {
+                if (event.target === galleryModal || event.target.closest('[data-close-modal]')) {
+                    closeDialog(galleryModal);
+                    return;
+                }
+
+                const tab = event.target.closest('[data-gallery-index]');
+                if (tab) {
+                    gallery.index = Number(tab.dataset.galleryIndex);
+                    renderGallery();
+                    return;
+                }
+
+                if (event.target.closest('#galleryPrev')) {
+                    stepGallery(-1);
+                    return;
+                }
+
+                if (event.target.closest('#galleryNext')) stepGallery(1);
+            });
+
+            galleryModal.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    stepGallery(-1);
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    stepGallery(1);
+                }
+            });
+
+            galleryModal.addEventListener('close', () => lockScroll());
+        }
+    }
+
+    /* --------------------------------------------------------------------
        INIT
        -------------------------------------------------------------------- */
     function init() {
@@ -512,6 +766,7 @@
         initNav();
         initTyping();
         initContactForm();
+        initModals();
 
         const yearEl = $('#year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();

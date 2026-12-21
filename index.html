@@ -213,8 +213,8 @@
                         <h2 class="section-title" data-reveal>Yang sudah saya <em>buat.</em></h2>
                     </div>
                     <p class="section-note" data-reveal>
-                        Dari aplikasi keuangan full-stack sampai sistem pengaduan sekolah.
-                        Setiap proyek punya masalah nyata yang harus diselesaikan.
+                        Dari aplikasi keuangan full-stack sampai sistem pengaduan sekolah — tiap proyek
+                        dilengkapi deskripsi singkat, gambar, video demo, serta ERD/DFD dan mockup.
                     </p>
                 </header>
 
@@ -349,6 +349,69 @@
     <button class="back-to-top" id="backToTop" type="button" title="Kembali ke atas" aria-label="Kembali ke atas">
         <i class="bi bi-arrow-up" aria-hidden="true"></i>
     </button>
+
+    <!-- ================= MODAL: VIDEO DEMO ================= -->
+    <dialog class="modal" id="videoModal" aria-labelledby="videoTitle">
+        <div class="modal__panel">
+            <header class="modal__head">
+                <div>
+                    <p class="modal__kicker">Video demo</p>
+                    <h3 class="modal__title" id="videoTitle">Video demo</h3>
+                </div>
+                <button class="modal__close" type="button" data-close-modal aria-label="Tutup video">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </header>
+
+            <div class="video-player" id="videoPlayer"></div>
+
+            <div class="modal__foot">
+                <p class="modal__desc" id="videoDesc"></p>
+                <a class="btn btn--ghost btn--sm" id="videoYouTube" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                    Tonton di YouTube <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ================= MODAL: GALERI ERD / DFD / MOCKUP ================= -->
+    <dialog class="modal" id="galleryModal" aria-labelledby="galleryTitle">
+        <div class="modal__panel">
+            <header class="modal__head">
+                <div>
+                    <p class="modal__kicker">Dokumen desain</p>
+                    <h3 class="modal__title" id="galleryTitle">Dokumen desain</h3>
+                </div>
+                <button class="modal__close" type="button" data-close-modal aria-label="Tutup dokumen">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </header>
+
+            <div class="gallery-tabs" id="galleryTabs" role="group" aria-label="Pilih dokumen"></div>
+
+            <div class="gallery-stage">
+                <button class="gallery-nav gallery-nav--prev" id="galleryPrev" type="button" aria-label="Dokumen sebelumnya">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+                <figure class="gallery-figure">
+                    <img id="galleryImg" src="" alt="" decoding="async">
+                </figure>
+                <button class="gallery-nav gallery-nav--next" id="galleryNext" type="button" aria-label="Dokumen berikutnya">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="gallery-meta">
+                <p class="gallery-caption" id="galleryCaption"></p>
+                <div class="gallery-tools">
+                    <span class="gallery-count" id="galleryCount" aria-live="polite">1 / 1</span>
+                    <a class="btn btn--ghost btn--sm" id="galleryFull" href="#" target="_blank" rel="noopener noreferrer">
+                        Ukuran penuh <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
     <script type="application/ld+json">
     {
