@@ -1,104 +1,479 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absensi Kelas — Showcase Proyek | Alif Bariq</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        :root { color-scheme: dark; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-            background: #0a0a0a;
-            color: #f4f4f5;
-            line-height: 1.65;
-            padding: 2rem 1.25rem 4rem;
-        }
-        .wrap { max-width: 1040px; margin: 0 auto; }
-        .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
-        .back {
-            display: inline-flex; align-items: center; gap: .5rem;
-            color: #d7ff3e; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: .85rem;
-            border: 1px solid rgba(215, 255, 62, .35); padding: .5rem .9rem; border-radius: 999px;
-        }
-        .back:hover { background: rgba(215, 255, 62, .1); }
-        .badge {
-            font-family: 'JetBrains Mono', monospace; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em;
-            color: #a1a1aa; border: 1px solid #27272a; padding: .35rem .75rem; border-radius: 999px;
-        }
-        h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: .75rem; }
-        .lead { color: #a1a1aa; max-width: 72ch; margin-bottom: 2rem; }
-        .shot {
-            border-radius: 16px; overflow: hidden; border: 1px solid #27272a; background: #141416;
-            box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9); margin-bottom: 2rem;
-        }
-        .shot img { display: block; width: 100%; height: auto; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-        .card {
-            background: #141416; border: 1px solid #27272a; border-radius: 14px; padding: 1.25rem;
-        }
-        .card h2 { font-size: 1rem; color: #d7ff3e; margin-bottom: .5rem; }
-        .card p, .card li { font-size: .92rem; color: #d4d4d8; }
-        .card ul { padding-left: 1.1rem; }
-        .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-        .tag {
-            font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: #e4e4e7;
-            background: #18181b; border: 1px solid #27272a; padding: .3rem .7rem; border-radius: 999px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absensi Kelas — Aplikasi Kehadiran Siswa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; }
+    .tab-btn.active { background: #eef2ff; color: #4338ca; font-weight: 600; }
+  </style>
 </head>
-<body>
-    <div class="wrap">
-        <div class="top">
-            <a class="back" href="../../index.html#work">&larr; Kembali ke Portofolio</a>
-            <span class="badge">Sesuai PRD &middot; Node.js &middot; 2026</span>
-        </div>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="../../index.html#work" class="text-xs px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100" title="Kembali ke Portofolio">&larr; Porto</a>
+        <div class="w-9 h-9 rounded-xl bg-indigo-950 text-white font-bold grid place-items-center text-sm">AK</div>
+        <span class="font-bold text-slate-900">Absensi Kelas</span>
+      </div>
 
-        <h1>Absensi Kelas — Sistem Kehadiran Berbasis Peran</h1>
-        <p class="lead">
-            Aplikasi absensi satu kelas yang dibangun mengikuti Product Requirements Document (PRD):
-            mendukung tiga peran pengguna (Admin, Guru, dan Siswa), pencatatan status Hadir/Izin/Sakit/Alpa (H/I/S/A)
-            per sesi pertemuan, pengajuan &amp; verifikasi surat izin yang otomatis menyinkronkan rekap kehadiran,
-            serta ekspor laporan bulanan ke CSV.
-        </p>
+      <nav id="mainNav" class="hidden md:flex items-center gap-1 text-sm text-slate-600"></nav>
 
-        <div class="shot">
-            <img src="../../work/absensi-kelas.png" alt="Tampilan Laporan Kehadiran Kelas pada aplikasi Absensi Kelas">
-        </div>
-
-        <div class="grid">
-            <div class="card">
-                <h2>Peran Pengguna</h2>
-                <ul>
-                    <li><strong>Admin:</strong> Kelola data siswa, guru, mapel, sesi pertemuan, dan verifikasi surat izin.</li>
-                    <li><strong>Guru:</strong> Input dan perbarui status kehadiran H/I/S/A per sesi pertemuan.</li>
-                    <li><strong>Siswa:</strong> Pantau riwayat kehadiran pribadi &amp; unggah surat izin/sakit.</li>
-                </ul>
-            </div>
-            <div class="card">
-                <h2>Alur Otomatisasi</h2>
-                <p>
-                    Saat admin menyetujui surat izin atau sakit milik siswa pada suatu sesi, sistem otomatis memperbarui
-                    status kehadiran siswa tersebut di matriks absensi dan menghitung ulang persentase hadir bulanan.
-                </p>
-            </div>
-            <div class="card">
-                <h2>Arsitektur &amp; Stack</h2>
-                <p>
-                    Dibangun dengan Next.js App Router, TypeScript, Node.js, Drizzle ORM, PostgreSQL, dan Tailwind CSS.
-                </p>
-                <div class="tags">
-                    <span class="tag">Next.js</span>
-                    <span class="tag">TypeScript</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">Drizzle ORM</span>
-                    <span class="tag">Tailwind CSS</span>
-                </div>
-            </div>
-        </div>
+      <div class="flex items-center gap-2 text-xs">
+        <select id="roleSwitch" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white font-medium text-slate-700">
+          <option value="admin">Masuk: Administrator (Admin)</option>
+          <option value="guru">Masuk: Pak Alwan (Guru)</option>
+          <option value="siswa">Masuk: Adi Pratama (Siswa)</option>
+        </select>
+        <button id="resetBtn" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100">Reset</button>
+      </div>
     </div>
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden px-4 pb-2 flex gap-1 overflow-x-auto text-xs text-slate-600"></div>
+  </header>
+
+  <main id="app" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6"></main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+    Sistem Absensi Kelas · Satu kelas, tiga peran (Admin / Guru / Siswa), surat izin terverifikasi.
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "absensi_kelas_demo_v1";
+
+    const DEFAULT_STATE = {
+      role: "admin",
+      tab: "laporan",
+      siswa: [
+        { id: 1, nis: "2026001", nama: "Adi Pratama", aktif: true },
+        { id: 2, nis: "2026002", nama: "Bunga Lestari", aktif: true },
+        { id: 3, nis: "2026003", nama: "Citra Dewi", aktif: true },
+        { id: 4, nis: "2026004", nama: "Alif Bariq Al-Qalbi", aktif: true }
+      ],
+      guru: [
+        { id: 1, nip: "19850101", nama: "Pak Alwan", mapel: "Pemrograman Web" },
+        { id: 2, nip: "19880412", nama: "Bu Rina", mapel: "Basis Data" }
+      ],
+      mapel: [
+        { id: 1, kode: "PWB", nama: "Pemrograman Web" },
+        { id: 2, kode: "BDD", nama: "Basis Data" }
+      ],
+      sesi: [
+        { id: 1, tanggal: "2026-12-02", mapel: "Pemrograman Web", topik: "REST API Express.js" },
+        { id: 2, tanggal: "2026-12-09", mapel: "Basis Data", topik: "Relasi & Foreign Key" },
+        { id: 3, tanggal: "2026-12-16", mapel: "Pemrograman Web", topik: "Autentikasi & Keamanan" }
+      ],
+      // absensi[sesiId][siswaId] = 'H' | 'I' | 'S' | 'A' | ''
+      absensi: {
+        1: { 1: "H", 2: "I", 3: "H", 4: "H" },
+        2: { 1: "H", 2: "S", 3: "H", 4: "H" },
+        3: { 1: "H", 2: "H", 3: "H", 4: "H" }
+      },
+      surat: [
+        { id: 1, siswaId: 2, sesiId: 1, jenis: "Izin", alasan: "Acara keluarga", status: "Disetujui" },
+        { id: 2, siswaId: 2, sesiId: 2, jenis: "Sakit", alasan: "Demam (surat dokter)", status: "Disetujui" },
+        { id: 3, siswaId: 4, sesiId: 3, jenis: "Izin", alasan: "Lomba LKS RPL", status: "Menunggu" }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_STATE);
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    const TABS_BY_ROLE = {
+      admin: ["dashboard", "siswa", "guru", "mapel", "sesi", "surat", "laporan"],
+      guru: ["dashboard", "sesi", "laporan"],
+      siswa: ["dashboard", "surat", "laporan"]
+    };
+
+    const TAB_LABELS = {
+      dashboard: "Dashboard",
+      siswa: "Siswa",
+      guru: "Guru",
+      mapel: "Mapel",
+      sesi: "Sesi",
+      surat: "Surat",
+      laporan: "Laporan"
+    };
+
+    function computeStats() {
+      const totalSesi = state.sesi.length;
+      let totalH = 0, totalI = 0, totalS = 0, totalA = 0, totalBelum = 0;
+
+      const perSiswa = state.siswa.map((s) => {
+        let h = 0, i = 0, sk = 0, a = 0, belum = 0;
+        state.sesi.forEach((se) => {
+          const st = state.absensi[se.id]?.[s.id] || "";
+          if (st === "H") h++;
+          else if (st === "I") i++;
+          else if (st === "S") sk++;
+          else if (st === "A") a++;
+          else belum++;
+        });
+        totalH += h; totalI += i; totalS += sk; totalA += a; totalBelum += belum;
+        const pct = totalSesi ? Math.round((h / totalSesi) * 1000) / 10 : 0;
+        return { ...s, h, i, s: sk, a, belum, total: totalSesi, pct };
+      });
+
+      const totalSlot = state.siswa.length * totalSesi;
+      const pctKelas = totalSlot ? Math.round((totalH / totalSlot) * 1000) / 10 : 0;
+      return { perSiswa, totalH, totalI, totalS, totalA, totalBelum, totalSesi, totalSlot, pctKelas };
+    }
+
+    function renderNav() {
+      const tabs = TABS_BY_ROLE[state.role];
+      if (!tabs.includes(state.tab)) state.tab = tabs[0];
+      const html = tabs.map((t) =>
+        `<button data-tab="${t}" class="tab-btn px-3 py-1.5 rounded-lg transition ${state.tab === t ? "active" : "hover:bg-slate-100"}">${TAB_LABELS[t]}</button>`
+      ).join("");
+      document.getElementById("mainNav").innerHTML = html;
+      document.getElementById("mobileNav").innerHTML = html;
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.onclick = () => { state.tab = btn.dataset.tab; saveState(); render(); };
+      });
+    }
+
+    function exportCSV() {
+      const { perSiswa } = computeStats();
+      const lines = ["NIS,Nama Siswa,H,I,S,A,Belum,Total,% Hadir"];
+      perSiswa.forEach((r) => {
+        lines.push(`"${r.nis}","${r.nama}",${r.h},${r.i},${r.s},${r.a},${r.belum},${r.total},${r.pct}%`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "laporan-kehadiran-kelas.csv";
+      a.click();
+    }
+
+    function renderDashboard(stats) {
+      return `
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold">Dashboard (${state.role.toUpperCase()})</h1>
+          <p class="text-sm text-slate-500">Ringkasan kehadiran kelas XI RPL 3 — Desember 2026.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-indigo-600">
+            <div class="text-xs text-slate-500">Persentase hadir kelas</div>
+            <div class="text-2xl font-bold mt-1">${String(stats.pctKelas).replace(".", ",")}%</div>
+            <div class="text-xs text-slate-400 mt-1">${stats.totalH} dari ${stats.totalSlot} kehadiran</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-emerald-500">
+            <div class="text-xs text-slate-500">Total Hadir</div>
+            <div class="text-2xl font-bold mt-1">${stats.totalH}</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-amber-500">
+            <div class="text-xs text-slate-500">Izin / Sakit</div>
+            <div class="text-2xl font-bold mt-1">${stats.totalI} / ${stats.totalS}</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-rose-500">
+            <div class="text-xs text-slate-500">Surat Menunggu Verifikasi</div>
+            <div class="text-2xl font-bold mt-1">${state.surat.filter((x) => x.status === "Menunggu").length}</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <h2 class="font-semibold mb-2">Akses Cepat</h2>
+          <p class="text-sm text-slate-600 mb-4">Gunakan dropdown peran di kanan atas untuk mencoba sudut pandang Admin, Guru, atau Siswa.</p>
+          <div class="flex flex-wrap gap-2">
+            ${TABS_BY_ROLE[state.role].filter(t => t !== "dashboard").map(t =>
+              `<button onclick="state.tab='${t}';saveState();render();" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">Buka ${TAB_LABELS[t]}</button>`
+            ).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLaporan(stats) {
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl font-bold">Laporan Kehadiran Kelas</h1>
+            <p class="text-sm text-slate-500">Rekap matriks siswa × status kehadiran untuk Desember 2026.</p>
+          </div>
+          <button id="csvBtn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Ekspor CSV</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-indigo-600">
+            <div class="text-xs text-slate-500">Persentase hadir kelas</div>
+            <div class="text-2xl font-bold mt-1">${String(stats.pctKelas).replace(".", ",")}%</div>
+            <div class="text-xs text-slate-400 mt-1">${stats.totalH} dari ${stats.totalSlot} slot</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-emerald-500">
+            <div class="text-xs text-slate-500">Hadir</div>
+            <div class="text-2xl font-bold mt-1">${stats.totalH}</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-amber-500">
+            <div class="text-xs text-slate-500">Izin / Sakit</div>
+            <div class="text-2xl font-bold mt-1">${stats.totalI} / ${stats.totalS}</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-rose-500">
+            <div class="text-xs text-slate-500">Alpa / Belum</div>
+            <div class="text-2xl font-bold mt-1">${stats.totalA} / ${stats.totalBelum}</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">NIS</th>
+                <th class="px-4 py-3">Nama Siswa</th>
+                <th class="px-4 py-3 text-center">H</th>
+                <th class="px-4 py-3 text-center">I</th>
+                <th class="px-4 py-3 text-center">S</th>
+                <th class="px-4 py-3 text-center">A</th>
+                <th class="px-4 py-3 text-center">Belum</th>
+                <th class="px-4 py-3 text-center">Total</th>
+                <th class="px-4 py-3 text-right">% Hadir</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${stats.perSiswa.map((r) => `
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3 font-mono text-xs text-slate-500">${r.nis}</td>
+                  <td class="px-4 py-3 font-medium">${r.nama}</td>
+                  <td class="px-4 py-3 text-center font-semibold text-emerald-600">${r.h}</td>
+                  <td class="px-4 py-3 text-center font-semibold text-amber-600">${r.i}</td>
+                  <td class="px-4 py-3 text-center font-semibold text-sky-600">${r.s}</td>
+                  <td class="px-4 py-3 text-center font-semibold text-rose-600">${r.a}</td>
+                  <td class="px-4 py-3 text-center text-slate-400">${r.belum}</td>
+                  <td class="px-4 py-3 text-center">${r.total}</td>
+                  <td class="px-4 py-3 text-right font-semibold text-indigo-600">${String(r.pct).replace(".", ",")}%</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderSesi() {
+      const canEdit = state.role === "admin" || state.role === "guru";
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl font-bold">Sesi Pertemuan &amp; Input Absensi</h1>
+            <p class="text-sm text-slate-500">Klik tombol H / I / S / A untuk mengubah status kehadiran siswa secara langsung.</p>
+          </div>
+          ${canEdit ? `<button id="addSesiBtn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">+ Tambah Sesi</button>` : ""}
+        </div>
+
+        <div class="space-y-4">
+          ${state.sesi.map((se) => `
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-100">
+                <div>
+                  <span class="text-xs font-mono text-indigo-600">${se.tanggal}</span>
+                  <h2 class="font-bold text-slate-900">${se.mapel} — ${se.topik}</h2>
+                </div>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${state.siswa.map((sw) => {
+                  const val = state.absensi[se.id]?.[sw.id] || "";
+                  return `
+                    <div class="py-2 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span class="text-xs font-mono text-slate-400 mr-2">${sw.nis}</span>
+                        <span class="font-medium text-sm">${sw.nama}</span>
+                      </div>
+                      <div class="flex gap-1">
+                        ${["H", "I", "S", "A"].map((code) => {
+                          const active = val === code;
+                          const colors = {
+                            H: active ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-emerald-50",
+                            I: active ? "bg-amber-500 text-white" : "bg-slate-100 text-slate-600 hover:bg-amber-50",
+                            S: active ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-sky-50",
+                            A: active ? "bg-rose-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-rose-50"
+                          };
+                          return `<button data-set-abs="${se.id}:${sw.id}:${code}" ${canEdit ? "" : "disabled"} class="w-8 h-8 rounded-lg text-xs font-bold transition ${colors[code]}">${code}</button>`;
+                        }).join("")}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderSurat() {
+      const isAdmin = state.role === "admin";
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl font-bold">Surat Izin &amp; Sakit</h1>
+            <p class="text-sm text-slate-500">Persetujuan admin otomatis menyinkronkan status absensi siswa pada sesi terkait.</p>
+          </div>
+          <button id="addSuratBtn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">+ Ajukan Surat</button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">Siswa</th>
+                <th class="px-4 py-3">Sesi</th>
+                <th class="px-4 py-3">Jenis</th>
+                <th class="px-4 py-3">Alasan</th>
+                <th class="px-4 py-3">Status</th>
+                ${isAdmin ? `<th class="px-4 py-3 text-right">Aksi Admin</th>` : ""}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.surat.map((sr) => {
+                const sw = state.siswa.find((x) => x.id === sr.siswaId);
+                const se = state.sesi.find((x) => x.id === sr.sesiId);
+                const badge = sr.status === "Disetujui" ? "bg-emerald-100 text-emerald-700" : sr.status === "Ditolak" ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-700";
+                return `
+                  <tr>
+                    <td class="px-4 py-3 font-medium">${sw ? sw.nama : "-"}</td>
+                    <td class="px-4 py-3 text-xs text-slate-600">${se ? `${se.tanggal} (${se.mapel})` : "-"}</td>
+                    <td class="px-4 py-3">${sr.jenis}</td>
+                    <td class="px-4 py-3 text-slate-600">${sr.alasan}</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badge}">${sr.status}</span></td>
+                    ${isAdmin ? `
+                      <td class="px-4 py-3 text-right space-x-1">
+                        <button data-approve="${sr.id}" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700">Setujui</button>
+                        <button data-reject="${sr.id}" class="px-2.5 py-1 rounded bg-rose-600 text-white text-xs font-medium hover:bg-rose-700">Tolak</button>
+                      </td>
+                    ` : ""}
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderMaster(type) {
+      const rows = state[type];
+      const cols = type === "siswa" ? ["NIS", "Nama"] : type === "guru" ? ["NIP", "Nama", "Mapel"] : ["Kode", "Nama"];
+      return `
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold capitalize">Data ${type}</h1>
+          <p class="text-sm text-slate-500">Daftar master ${type} kelas XI RPL 3.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+              <tr>${cols.map(c => `<th class="px-4 py-3">${c}</th>`).join("")}</tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${rows.map(r => `
+                <tr>
+                  <td class="px-4 py-3 font-mono text-xs text-slate-500">${r.nis || r.nip || r.kode}</td>
+                  <td class="px-4 py-3 font-medium">${r.nama}</td>
+                  ${r.mapel ? `<td class="px-4 py-3 text-slate-600">${r.mapel}</td>` : ""}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function render() {
+      document.getElementById("roleSwitch").value = state.role;
+      renderNav();
+      const stats = computeStats();
+      const app = document.getElementById("app");
+
+      if (state.tab === "dashboard") app.innerHTML = renderDashboard(stats);
+      else if (state.tab === "laporan") app.innerHTML = renderLaporan(stats);
+      else if (state.tab === "sesi") app.innerHTML = renderSesi();
+      else if (state.tab === "surat") app.innerHTML = renderSurat();
+      else app.innerHTML = renderMaster(state.tab);
+
+      // Bind dynamic actions
+      const csvBtn = document.getElementById("csvBtn");
+      if (csvBtn) csvBtn.onclick = exportCSV;
+
+      document.querySelectorAll("[data-set-abs]").forEach((btn) => {
+        btn.onclick = () => {
+          const [seId, swId, code] = btn.dataset.setAbs.split(":");
+          if (!state.absensi[seId]) state.absensi[seId] = {};
+          state.absensi[seId][swId] = code;
+          saveState();
+          render();
+        };
+      });
+
+      const addSesiBtn = document.getElementById("addSesiBtn");
+      if (addSesiBtn) {
+        addSesiBtn.onclick = () => {
+          const nextId = (state.sesi.at(-1)?.id || 0) + 1;
+          state.sesi.push({ id: nextId, tanggal: "2026-12-21", mapel: "Pemrograman Web", topik: `Pertemuan #${nextId}` });
+          state.absensi[nextId] = {};
+          saveState();
+          render();
+        };
+      }
+
+      const addSuratBtn = document.getElementById("addSuratBtn");
+      if (addSuratBtn) {
+        addSuratBtn.onclick = () => {
+          const nextId = (state.surat.at(-1)?.id || 0) + 1;
+          state.surat.push({ id: nextId, siswaId: 1, sesiId: state.sesi[0].id, jenis: "Izin", alasan: "Keperluan keluarga (demo)", status: "Menunggu" });
+          saveState();
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-approve]").forEach((btn) => {
+        btn.onclick = () => {
+          const sr = state.surat.find((x) => x.id === Number(btn.dataset.approve));
+          if (sr) {
+            sr.status = "Disetujui";
+            if (!state.absensi[sr.sesiId]) state.absensi[sr.sesiId] = {};
+            state.absensi[sr.sesiId][sr.siswaId] = sr.jenis === "Sakit" ? "S" : "I";
+            saveState();
+            render();
+          }
+        };
+      });
+
+      document.querySelectorAll("[data-reject]").forEach((btn) => {
+        btn.onclick = () => {
+          const sr = state.surat.find((x) => x.id === Number(btn.dataset.reject));
+          if (sr) {
+            sr.status = "Ditolak";
+            saveState();
+            render();
+          }
+        };
+      });
+    }
+
+    document.getElementById("roleSwitch").onchange = (e) => {
+      state.role = e.target.value;
+      saveState();
+      render();
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      render();
+    };
+
+    render();
+  </script>
 </body>
 </html>
