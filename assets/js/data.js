@@ -27,7 +27,7 @@ const PORTFOLIO = {
 
     /* Angka singkat di hero */
     stats: [
-        { value: 4,  suffix: '',  label: 'Proyek pilihan' },
+        { value: 5,  suffix: '',  label: 'Proyek pilihan' },
         { value: 5,  suffix: '',  label: 'Sertifikat & penghargaan' },
         { value: 12, suffix: '+', label: 'Teknologi dicoba' }
     ],
@@ -97,6 +97,23 @@ const PORTFOLIO = {
                 { k: 'Role', v: 'Admin / Guru / Siswa' },
                 { k: 'Surat izin', v: 'Verifikasi + sinkron absensi' },
                 { k: 'Laporan', v: 'Rekap bulanan · CSV' }
+            ],
+            live: '',
+            repo: '',
+            featured: true
+        },
+        {
+            title: 'Company Profile — PT Contoh Jaya',
+            year: '2026',
+            category: 'Tugas Guru Tamu · Full-Stack',
+            desc: 'Website company profile interaktif yang dibangun pada sesi Guru Tamu: halaman profil perusahaan modern dengan Tailwind CSS, sistem registrasi dan login (hash bcrypt), serta REST API Express.js + Prisma ORM + MySQL untuk mengelola layanan perusahaan secara dinamis melalui panel admin.',
+            img: 'work/company-profile.png',
+            badge: 'Guru Tamu · Express + Prisma',
+            stack: ['Express.js', 'Node.js', 'Prisma', 'MySQL', 'bcryptjs', 'Tailwind CSS'],
+            metrics: [
+                { k: 'API', v: 'REST CRUD /api/services' },
+                { k: 'Auth', v: 'Register & Login (bcrypt)' },
+                { k: 'Database', v: 'MySQL + Prisma ORM' }
             ],
             live: '',
             repo: '',
