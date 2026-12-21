@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daftar — PT Contoh Jaya</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS v4 (CDN) — tema sama dengan index.html -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-utama: #1d4ed8;
+        --color-utama-gelap: #1e3a8a;
+        --color-aksen: #f59e0b;
+        --color-teks: #1f2937;
+        --color-teks-lembut: #64748b;
+        --color-abu: #f1f5f9;
+        --color-garis: #e2e8f0;
+
+        --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+        --radius-kartu: 14px;
+        --shadow-kartu: 0 10px 30px -12px rgb(15 23 42 / 0.18);
+        --container-wadah: 1120px;
+      }
+
+      @layer base {
+        h1 {
+          @apply mb-3 text-[2rem] font-bold leading-tight;
+        }
+        :focus-visible {
+          @apply outline-3 outline-offset-2 outline-aksen;
+        }
+      }
+
+      @layer components {
+        .berhasil {
+          @apply font-semibold text-green-700;
+        }
+        .gagal {
+          @apply font-semibold text-red-700;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-abu font-sans leading-[1.7] text-teks">
+    <header
+      class="navbar sticky top-0 z-50 border-b border-garis bg-white/90 backdrop-blur-[8px]"
+    >
+      <div
+        class="mx-auto flex h-[70px] max-w-wadah items-center justify-between px-6"
+      >
+        <a
+          href="/"
+          class="inline-flex items-center gap-[0.6rem] font-extrabold text-teks"
+        >
+          <span
+            class="grid size-9 place-items-center rounded-[10px] bg-linear-135 from-utama to-utama-gelap text-[0.85rem] text-white"
+            >CJ</span
+          >
+          PT Contoh Jaya
+        </a>
+        <a href="login.html" class="font-medium text-utama hover:underline"
+          >Sudah punya akun? Masuk</a
+        >
+      </div>
+    </header>
+
+    <main class="grid min-h-[calc(100vh-70px)] place-items-center px-6 py-12">
+      <form
+        id="form-register"
+        class="flex w-full max-w-[420px] flex-col gap-[0.4rem] rounded-kartu border border-garis bg-white p-8 shadow-kartu"
+      >
+        <h1 class="text-center">Buat Akun</h1>
+        <p class="mb-4 text-center text-teks-lembut">
+          Daftar dengan email dan password Anda.
+        </p>
+
+        <label for="email" class="text-[0.95rem] font-semibold">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          maxlength="100"
+          autocomplete="email"
+          placeholder="nama@email.com"
+          class="mb-[0.6rem] rounded-[10px] border border-slate-300 px-[0.9rem] py-[0.7rem] focus:border-utama focus:outline-3 focus:outline-blue-200"
+        />
+
+        <label for="password" class="text-[0.95rem] font-semibold"
+          >Password</label
+        >
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          minlength="6"
+          maxlength="72"
+          autocomplete="new-password"
+          placeholder="Minimal 6 karakter"
+          class="mb-[0.6rem] rounded-[10px] border border-slate-300 px-[0.9rem] py-[0.7rem] focus:border-utama focus:outline-3 focus:outline-blue-200"
+        />
+
+        <label for="konfirmasi" class="text-[0.95rem] font-semibold"
+          >Ulangi Password</label
+        >
+        <input
+          id="konfirmasi"
+          name="konfirmasi"
+          type="password"
+          required
+          minlength="6"
+          maxlength="72"
+          autocomplete="new-password"
+          placeholder="Ketik ulang password"
+          class="mb-[0.6rem] rounded-[10px] border border-slate-300 px-[0.9rem] py-[0.7rem] focus:border-utama focus:outline-3 focus:outline-blue-200"
+        />
+
+        <button
+          type="submit"
+          class="mt-2 inline-block cursor-pointer rounded-full border-2 border-utama bg-utama px-6 py-3 font-semibold text-white transition duration-150 hover:-translate-y-0.5 hover:border-utama-gelap hover:bg-utama-gelap disabled:translate-y-0 disabled:cursor-wait disabled:opacity-60"
+        >
+          Daftar
+        </button>
+        <p id="status-auth" role="status" class="min-h-[1.7em] text-center"></p>
+        <p class="text-center text-[0.95rem] text-teks-lembut">
+          Sudah punya akun?
+          <a href="login.html" class="font-semibold text-utama hover:underline"
+            >Masuk di sini</a
+          >
+        </p>
+      </form>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

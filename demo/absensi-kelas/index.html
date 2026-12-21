@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Kelas — Showcase Proyek | Alif Bariq</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0a0a0a;
+            color: #f4f4f5;
+            line-height: 1.65;
+            padding: 2rem 1.25rem 4rem;
+        }
+        .wrap { max-width: 1040px; margin: 0 auto; }
+        .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+        .back {
+            display: inline-flex; align-items: center; gap: .5rem;
+            color: #d7ff3e; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: .85rem;
+            border: 1px solid rgba(215, 255, 62, .35); padding: .5rem .9rem; border-radius: 999px;
+        }
+        .back:hover { background: rgba(215, 255, 62, .1); }
+        .badge {
+            font-family: 'JetBrains Mono', monospace; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em;
+            color: #a1a1aa; border: 1px solid #27272a; padding: .35rem .75rem; border-radius: 999px;
+        }
+        h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: .75rem; }
+        .lead { color: #a1a1aa; max-width: 72ch; margin-bottom: 2rem; }
+        .shot {
+            border-radius: 16px; overflow: hidden; border: 1px solid #27272a; background: #141416;
+            box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9); margin-bottom: 2rem;
+        }
+        .shot img { display: block; width: 100%; height: auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .card {
+            background: #141416; border: 1px solid #27272a; border-radius: 14px; padding: 1.25rem;
+        }
+        .card h2 { font-size: 1rem; color: #d7ff3e; margin-bottom: .5rem; }
+        .card p, .card li { font-size: .92rem; color: #d4d4d8; }
+        .card ul { padding-left: 1.1rem; }
+        .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+        .tag {
+            font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: #e4e4e7;
+            background: #18181b; border: 1px solid #27272a; padding: .3rem .7rem; border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <a class="back" href="../../index.html#work">&larr; Kembali ke Portofolio</a>
+            <span class="badge">Sesuai PRD &middot; Node.js &middot; 2026</span>
+        </div>
+
+        <h1>Absensi Kelas — Sistem Kehadiran Berbasis Peran</h1>
+        <p class="lead">
+            Aplikasi absensi satu kelas yang dibangun mengikuti Product Requirements Document (PRD):
+            mendukung tiga peran pengguna (Admin, Guru, dan Siswa), pencatatan status Hadir/Izin/Sakit/Alpa (H/I/S/A)
+            per sesi pertemuan, pengajuan &amp; verifikasi surat izin yang otomatis menyinkronkan rekap kehadiran,
+            serta ekspor laporan bulanan ke CSV.
+        </p>
+
+        <div class="shot">
+            <img src="../../work/absensi-kelas.png" alt="Tampilan Laporan Kehadiran Kelas pada aplikasi Absensi Kelas">
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Peran Pengguna</h2>
+                <ul>
+                    <li><strong>Admin:</strong> Kelola data siswa, guru, mapel, sesi pertemuan, dan verifikasi surat izin.</li>
+                    <li><strong>Guru:</strong> Input dan perbarui status kehadiran H/I/S/A per sesi pertemuan.</li>
+                    <li><strong>Siswa:</strong> Pantau riwayat kehadiran pribadi &amp; unggah surat izin/sakit.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Alur Otomatisasi</h2>
+                <p>
+                    Saat admin menyetujui surat izin atau sakit milik siswa pada suatu sesi, sistem otomatis memperbarui
+                    status kehadiran siswa tersebut di matriks absensi dan menghitung ulang persentase hadir bulanan.
+                </p>
+            </div>
+            <div class="card">
+                <h2>Arsitektur &amp; Stack</h2>
+                <p>
+                    Dibangun dengan Next.js App Router, TypeScript, Node.js, Drizzle ORM, PostgreSQL, dan Tailwind CSS.
+                </p>
+                <div class="tags">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Drizzle ORM</span>
+                    <span class="tag">Tailwind CSS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -98,7 +98,7 @@ const PORTFOLIO = {
                 { k: 'Surat izin', v: 'Verifikasi + sinkron absensi' },
                 { k: 'Laporan', v: 'Rekap bulanan · CSV' }
             ],
-            live: '',
+            live: 'https://bariqal38-fx.github.io/demo/absensi-kelas/',
             repo: '',
             featured: true
         },
@@ -115,7 +115,7 @@ const PORTFOLIO = {
                 { k: 'Auth', v: 'Register & Login (bcrypt)' },
                 { k: 'Database', v: 'MySQL + Prisma ORM' }
             ],
-            live: '',
+            live: 'https://bariqal38-fx.github.io/demo/company-profile/',
             repo: '',
             featured: true
         },
