@@ -29,11 +29,16 @@ async function muatLayanan() {
       wadah.append(kartu);
     });
   } catch (err) {
-    const fallback = [
+    const defaultServices = [
       { nama: "Pembuatan Website", deskripsi: "Website company profile, landing page, dan toko online yang cepat dan responsif." },
       { nama: "Aplikasi Mobile & Web", deskripsi: "Solusi sistem informasi dan aplikasi kustom sesuai kebutuhan bisnis Anda." },
       { nama: "Konsultasi IT", deskripsi: "Pendampingan arsitektur sistem, integrasi API, dan keamanan data perusahaan." },
     ];
+    let fallback = defaultServices;
+    try {
+      const saved = JSON.parse(localStorage.getItem("demo_company_services") || "null");
+      if (Array.isArray(saved) && saved.length) fallback = saved;
+    } catch {}
     wadah.innerHTML = "";
     fallback.forEach((item, i) => {
       const kartu = document.createElement("article");
