@@ -27,7 +27,7 @@ const PORTFOLIO = {
 
     /* Angka singkat di hero */
     stats: [
-        { value: 3,  suffix: '',  label: 'Proyek pilihan' },
+        { value: 4,  suffix: '',  label: 'Proyek pilihan' },
         { value: 5,  suffix: '',  label: 'Sertifikat & penghargaan' },
         { value: 12, suffix: '+', label: 'Teknologi dicoba' }
     ],
@@ -83,6 +83,23 @@ const PORTFOLIO = {
             ],
             live: 'https://finance-nu-eight-81.vercel.app/',
             repo: 'https://github.com/bariqal38-Fx/finance',
+            featured: true
+        },
+        {
+            title: 'Absensi Kelas',
+            year: '2026',
+            category: 'Aplikasi Absensi Sekolah',
+            desc: 'Sistem absensi satu kelas yang dibangun mengikuti PRD: tiga peran (admin, guru, siswa), pencatatan status H/I/S/A per sesi pertemuan, unggah surat izin atau sakit dengan verifikasi admin yang otomatis menyinkronkan absensi, rekap kehadiran bulanan, dan ekspor CSV.',
+            img: 'work/absensi-kelas.png',
+            badge: 'Sesuai PRD · Node.js',
+            stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Drizzle', 'Tailwind CSS'],
+            metrics: [
+                { k: 'Role', v: 'Admin / Guru / Siswa' },
+                { k: 'Surat izin', v: 'Verifikasi + sinkron absensi' },
+                { k: 'Laporan', v: 'Rekap bulanan · CSV' }
+            ],
+            live: '',
+            repo: '',
             featured: true
         },
         {
