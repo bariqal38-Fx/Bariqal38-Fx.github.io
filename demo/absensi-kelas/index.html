@@ -365,15 +365,30 @@
     function renderMaster(type) {
       const rows = state[type];
       const cols = type === "siswa" ? ["NIS", "Nama"] : type === "guru" ? ["NIP", "Nama", "Mapel"] : ["Kode", "Nama"];
+      const formFields =
+        type === "siswa"
+          ? `<input name="nis" placeholder="NIS (contoh: 2026005)" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm" />
+             <input name="nama" placeholder="Nama lengkap siswa" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-[200px]" />`
+          : type === "guru"
+          ? `<input name="nip" placeholder="NIP (contoh: 19900101)" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm" />
+             <input name="nama" placeholder="Nama guru" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-[180px]" />
+             <input name="mapel" placeholder="Mata pelajaran" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-[160px]" />`
+          : `<input name="kode" placeholder="Kode (contoh: PBO)" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm w-36" />
+             <input name="nama" placeholder="Nama mata pelajaran" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-[220px]" />`;
+
       return `
         <div class="mb-6">
           <h1 class="text-2xl font-bold capitalize">Data ${type}</h1>
-          <p class="text-sm text-slate-500">Daftar master ${type} kelas XI RPL 3.</p>
+          <p class="text-sm text-slate-500">Kelola daftar master ${type} kelas XI RPL 3.</p>
         </div>
+        <form id="masterForm" data-master-type="${type}" class="bg-white rounded-xl border border-slate-200 p-4 mb-4 flex flex-wrap gap-2 items-center">
+          ${formFields}
+          <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">+ Tambah ${type}</button>
+        </form>
         <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
-              <tr>${cols.map(c => `<th class="px-4 py-3">${c}</th>`).join("")}</tr>
+              <tr>${cols.map(c => `<th class="px-4 py-3">${c}</th>`).join("")}<th class="px-4 py-3 text-right">Aksi</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               ${rows.map(r => `
@@ -381,6 +396,9 @@
                   <td class="px-4 py-3 font-mono text-xs text-slate-500">${r.nis || r.nip || r.kode}</td>
                   <td class="px-4 py-3 font-medium">${r.nama}</td>
                   ${r.mapel ? `<td class="px-4 py-3 text-slate-600">${r.mapel}</td>` : ""}
+                  <td class="px-4 py-3 text-right">
+                    <button data-del-master="${type}:${r.id}" class="px-2.5 py-1 rounded bg-rose-50 text-rose-600 text-xs font-medium hover:bg-rose-100">Hapus</button>
+                  </td>
                 </tr>
               `).join("")}
             </tbody>
@@ -457,6 +475,35 @@
             saveState();
             render();
           }
+        };
+      });
+
+      const masterForm = document.getElementById("masterForm");
+      if (masterForm) {
+        masterForm.onsubmit = (e) => {
+          e.preventDefault();
+          const type = masterForm.dataset.masterType;
+          const fd = Object.fromEntries(new FormData(masterForm));
+          const nextId = (state[type].at(-1)?.id || 0) + 1;
+          if (type === "siswa") {
+            state.siswa.push({ id: nextId, nis: fd.nis.trim(), nama: fd.nama.trim(), aktif: true });
+          } else if (type === "guru") {
+            state.guru.push({ id: nextId, nip: fd.nip.trim(), nama: fd.nama.trim(), mapel: fd.mapel.trim() });
+          } else {
+            state.mapel.push({ id: nextId, kode: fd.kode.trim().toUpperCase(), nama: fd.nama.trim() });
+          }
+          saveState();
+          render();
+        };
+      }
+
+      document.querySelectorAll("[data-del-master]").forEach((btn) => {
+        btn.onclick = () => {
+          const [type, idStr] = btn.dataset.delMaster.split(":");
+          const id = Number(idStr);
+          state[type] = state[type].filter((x) => x.id !== id);
+          saveState();
+          render();
         };
       });
     }
