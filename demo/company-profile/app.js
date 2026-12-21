@@ -91,6 +91,11 @@ if (linkMasuk && userLogin?.email) {
   email.title = userLogin.email;
   email.textContent = userLogin.email; // textContent, bukan innerHTML: aman dari XSS
 
+  const adminLink = document.createElement("a");
+  adminLink.href = "admin.html";
+  adminLink.textContent = "Admin";
+  adminLink.className = "font-medium text-utama hover:underline";
+
   const tombolKeluar = document.createElement("button");
   tombolKeluar.type = "button";
   tombolKeluar.textContent = "Keluar";
@@ -101,5 +106,24 @@ if (linkMasuk && userLogin?.email) {
     window.location.reload(); // navbar kembali menampilkan "Masuk"
   });
 
-  linkMasuk.replaceWith(email, tombolKeluar);
+  linkMasuk.replaceWith(email, adminLink, tombolKeluar);
+}
+
+const formKontak = document.querySelector("#form-kontak");
+const statusKontak = document.querySelector("#status-kontak");
+if (formKontak && statusKontak) {
+  formKontak.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nama = formKontak.nama.value.trim();
+    const emailKontak = formKontak.email.value.trim();
+    const isi = formKontak.isi.value.trim();
+    if (!nama || !emailKontak || !isi) {
+      statusKontak.textContent = "Mohon lengkapi semua kolom.";
+      statusKontak.className = "gagal";
+      return;
+    }
+    statusKontak.textContent = `Terima kasih ${nama}, pesan Anda berhasil dikirim!`;
+    statusKontak.className = "berhasil";
+    formKontak.reset();
+  });
 }
