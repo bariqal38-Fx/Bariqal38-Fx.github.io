@@ -39,19 +39,28 @@
 
   <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
     Sistem Absensi Kelas · Satu kelas, tiga peran (Admin / Guru / Siswa), surat izin terverifikasi.
+    <span class="block mt-1 text-slate-400">Demo statis untuk portofolio — data tersimpan di browser ini (localStorage).</span>
   </footer>
 
   <script>
-    const STORAGE_KEY = "absensi_kelas_demo_v1";
+    const STORAGE_KEY = "absensi_kelas_demo_v2";
+    // Akun siswa yang sedang "login" saat peran Siswa dipilih.
+    const CURRENT_SISWA_ID = 1;
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
 
     const DEFAULT_STATE = {
       role: "admin",
       tab: "laporan",
       siswa: [
-        { id: 1, nis: "2026001", nama: "Adi Pratama", aktif: true },
-        { id: 2, nis: "2026002", nama: "Bunga Lestari", aktif: true },
-        { id: 3, nis: "2026003", nama: "Citra Dewi", aktif: true },
-        { id: 4, nis: "2026004", nama: "Alif Bariq Al-Qalbi", aktif: true }
+        { id: 1, nis: "2026001", nama: "Adi Pratama", jk: "L", aktif: true },
+        { id: 2, nis: "2026002", nama: "Bunga Lestari", jk: "P", aktif: true },
+        { id: 3, nis: "2026003", nama: "Citra Dewi", jk: "P", aktif: true },
+        { id: 4, nis: "2026004", nama: "Alif Bariq Al-Qalbi", jk: "L", aktif: true }
       ],
       guru: [
         { id: 1, nip: "19850101", nama: "Pak Alwan", mapel: "Pemrograman Web" },
@@ -73,16 +82,17 @@
         3: { 1: "H", 2: "H", 3: "H", 4: "H" }
       },
       surat: [
-        { id: 1, siswaId: 2, sesiId: 1, jenis: "Izin", alasan: "Acara keluarga", status: "Disetujui" },
-        { id: 2, siswaId: 2, sesiId: 2, jenis: "Sakit", alasan: "Demam (surat dokter)", status: "Disetujui" },
-        { id: 3, siswaId: 4, sesiId: 3, jenis: "Izin", alasan: "Lomba LKS RPL", status: "Menunggu" }
+        { id: 1, siswaId: 2, sesiId: 1, jenis: "Izin", alasan: "Acara keluarga", file: "surat-izin.pdf", status: "Disetujui", catatan: "" },
+        { id: 2, siswaId: 2, sesiId: 2, jenis: "Sakit", alasan: "Demam (surat dokter)", file: "surat-dokter.jpg", status: "Disetujui", catatan: "" },
+        { id: 3, siswaId: 4, sesiId: 3, jenis: "Izin", alasan: "Lomba LKS RPL", file: "dispensasi-lks.pdf", status: "Menunggu", catatan: "" }
       ]
     };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_STATE);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
@@ -133,6 +143,26 @@
       return { perSiswa, totalH, totalI, totalS, totalA, totalBelum, totalSesi, totalSlot, pctKelas };
     }
 
+    // Rekap pribadi: siswa hanya boleh melihat datanya sendiri.
+    function computeStatsSiswa(siswaId) {
+      const siswa = state.siswa.find((s) => s.id === siswaId);
+      const totalSesi = state.sesi.length;
+      let h = 0, i = 0, s = 0, a = 0, belum = 0;
+      state.sesi.forEach((se) => {
+        const st = state.absensi[se.id]?.[siswaId] || "";
+        if (st === "H") h++;
+        else if (st === "I") i++;
+        else if (st === "S") s++;
+        else if (st === "A") a++;
+        else belum++;
+      });
+      const pct = totalSesi ? Math.round((h / totalSesi) * 1000) / 10 : 0;
+      const suratMenunggu = state.surat.filter(
+        (x) => x.siswaId === siswaId && x.status === "Menunggu"
+      ).length;
+      return { siswa, totalSesi, h, i, s, a, belum, pct, suratMenunggu };
+    }
+
     function renderNav() {
       const tabs = TABS_BY_ROLE[state.role];
       if (!tabs.includes(state.tab)) state.tab = tabs[0];
@@ -147,19 +177,71 @@
     }
 
     function exportCSV() {
+      if (state.role === "siswa") {
+        const r = computeStatsSiswa(CURRENT_SISWA_ID);
+        const lines = [
+          "NIS,Nama Siswa,H,I,S,A,Belum,Total,% Hadir",
+          `"${esc(r.siswa.nis)}","${esc(r.siswa.nama)}",${r.h},${r.i},${r.s},${r.a},${r.belum},${r.totalSesi},${r.pct}%`
+        ];
+        downloadCsv(lines, "rekap-kehadiran-saya.csv");
+        return;
+      }
       const { perSiswa } = computeStats();
       const lines = ["NIS,Nama Siswa,H,I,S,A,Belum,Total,% Hadir"];
       perSiswa.forEach((r) => {
-        lines.push(`"${r.nis}","${r.nama}",${r.h},${r.i},${r.s},${r.a},${r.belum},${r.total},${r.pct}%`);
+        lines.push(`"${esc(r.nis)}","${esc(r.nama)}",${r.h},${r.i},${r.s},${r.a},${r.belum},${r.total},${r.pct}%`);
       });
+      downloadCsv(lines, "laporan-kehadiran-kelas.csv");
+    }
+
+    function downloadCsv(lines, filename) {
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "laporan-kehadiran-kelas.csv";
+      a.download = filename;
       a.click();
     }
 
     function renderDashboard(stats) {
+      const isSiswa = state.role === "siswa";
+
+      if (isSiswa) {
+        const r = computeStatsSiswa(CURRENT_SISWA_ID);
+        return `
+          <div class="mb-6">
+            <h1 class="text-2xl font-bold">Halo, ${esc(r.siswa?.nama || "Siswa")}</h1>
+            <p class="text-sm text-slate-500">Ringkasan kehadiran pribadi — Desember 2026. Kamu hanya melihat datamu sendiri.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-indigo-600">
+              <div class="text-xs text-slate-500">Persentase hadir saya</div>
+              <div class="text-2xl font-bold mt-1">${String(r.pct).replace(".", ",")}%</div>
+              <div class="text-xs text-slate-400 mt-1">${r.h} dari ${r.totalSesi} sesi</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-emerald-500">
+              <div class="text-xs text-slate-500">Hadir</div>
+              <div class="text-2xl font-bold mt-1">${r.h}</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-amber-500">
+              <div class="text-xs text-slate-500">Izin / Sakit</div>
+              <div class="text-2xl font-bold mt-1">${r.i} / ${r.s}</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-rose-500">
+              <div class="text-xs text-slate-500">Alpa / Belum dicatat</div>
+              <div class="text-2xl font-bold mt-1">${r.a} / ${r.belum}</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5">
+            <h2 class="font-semibold mb-2">Akses Cepat</h2>
+            <p class="text-sm text-slate-600 mb-4">Ajukan surat izin/sakit atau lihat rekap kehadiranmu.</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="state.tab='surat';saveState();render();" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">Surat Izin (${r.suratMenunggu} menunggu)</button>
+              <button onclick="state.tab='laporan';saveState();render();" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-50">Rekap Saya</button>
+            </div>
+          </div>
+        `;
+      }
+
       return `
         <div class="mb-6">
           <h1 class="text-2xl font-bold">Dashboard (${state.role.toUpperCase()})</h1>
@@ -197,32 +279,41 @@
     }
 
     function renderLaporan(stats) {
+      const isSiswa = state.role === "siswa";
+      const p = isSiswa ? computeStatsSiswa(CURRENT_SISWA_ID) : null;
+      const rows = isSiswa
+        ? [{ nis: p.siswa?.nis || "-", nama: p.siswa?.nama || "-", h: p.h, i: p.i, s: p.s, a: p.a, belum: p.belum, total: p.totalSesi, pct: p.pct }]
+        : stats.perSiswa;
+      const summary = isSiswa
+        ? { pct: p.pct, hadir: p.h, izin: p.i, sakit: p.s, alpa: p.a, belum: p.belum, total: p.totalSesi }
+        : { pct: stats.pctKelas, hadir: stats.totalH, izin: stats.totalI, sakit: stats.totalS, alpa: stats.totalA, belum: stats.totalBelum, total: stats.totalSlot };
+
       return `
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
-            <h1 class="text-2xl font-bold">Laporan Kehadiran Kelas</h1>
-            <p class="text-sm text-slate-500">Rekap matriks siswa × status kehadiran untuk Desember 2026.</p>
+            <h1 class="text-2xl font-bold">${isSiswa ? "Rekap Kehadiran Saya" : "Laporan Kehadiran Kelas"}</h1>
+            <p class="text-sm text-slate-500">${isSiswa ? "Rekap kehadiran pribadi untuk Desember 2026." : "Rekap matriks siswa × status kehadiran untuk Desember 2026."}</p>
           </div>
           <button id="csvBtn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Ekspor CSV</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-indigo-600">
-            <div class="text-xs text-slate-500">Persentase hadir kelas</div>
-            <div class="text-2xl font-bold mt-1">${String(stats.pctKelas).replace(".", ",")}%</div>
-            <div class="text-xs text-slate-400 mt-1">${stats.totalH} dari ${stats.totalSlot} slot</div>
+            <div class="text-xs text-slate-500">${isSiswa ? "Persentase hadir saya" : "Persentase hadir kelas"}</div>
+            <div class="text-2xl font-bold mt-1">${String(summary.pct).replace(".", ",")}%</div>
+            <div class="text-xs text-slate-400 mt-1">${isSiswa ? `${summary.hadir} dari ${summary.total} sesi` : `${summary.hadir} dari ${summary.total} slot`}</div>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-emerald-500">
             <div class="text-xs text-slate-500">Hadir</div>
-            <div class="text-2xl font-bold mt-1">${stats.totalH}</div>
+            <div class="text-2xl font-bold mt-1">${summary.hadir}</div>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-amber-500">
             <div class="text-xs text-slate-500">Izin / Sakit</div>
-            <div class="text-2xl font-bold mt-1">${stats.totalI} / ${stats.totalS}</div>
+            <div class="text-2xl font-bold mt-1">${summary.izin} / ${summary.sakit}</div>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 p-4 border-l-4 border-l-rose-500">
             <div class="text-xs text-slate-500">Alpa / Belum</div>
-            <div class="text-2xl font-bold mt-1">${stats.totalA} / ${stats.totalBelum}</div>
+            <div class="text-2xl font-bold mt-1">${summary.alpa} / ${summary.belum}</div>
           </div>
         </div>
 
@@ -242,10 +333,10 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              ${stats.perSiswa.map((r) => `
+              ${rows.map((r) => `
                 <tr class="hover:bg-slate-50">
-                  <td class="px-4 py-3 font-mono text-xs text-slate-500">${r.nis}</td>
-                  <td class="px-4 py-3 font-medium">${r.nama}</td>
+                  <td class="px-4 py-3 font-mono text-xs text-slate-500">${esc(r.nis)}</td>
+                  <td class="px-4 py-3 font-medium">${esc(r.nama)}</td>
                   <td class="px-4 py-3 text-center font-semibold text-emerald-600">${r.h}</td>
                   <td class="px-4 py-3 text-center font-semibold text-amber-600">${r.i}</td>
                   <td class="px-4 py-3 text-center font-semibold text-sky-600">${r.s}</td>
@@ -264,21 +355,29 @@
     function renderSesi() {
       const canEdit = state.role === "admin" || state.role === "guru";
       return `
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div>
-            <h1 class="text-2xl font-bold">Sesi Pertemuan &amp; Input Absensi</h1>
-            <p class="text-sm text-slate-500">Klik tombol H / I / S / A untuk mengubah status kehadiran siswa secara langsung.</p>
-          </div>
-          ${canEdit ? `<button id="addSesiBtn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">+ Tambah Sesi</button>` : ""}
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold">Sesi Pertemuan &amp; Input Absensi</h1>
+          <p class="text-sm text-slate-500">Klik tombol H / I / S / A untuk mengubah status kehadiran siswa secara langsung.</p>
         </div>
+
+        ${canEdit ? `
+          <form id="sesiForm" class="bg-white rounded-xl border border-slate-200 p-4 mb-4 flex flex-wrap gap-2 items-center">
+            <input type="date" name="tanggal" required value="2026-12-21" class="border border-slate-200 rounded-lg px-3 py-2 text-sm" />
+            <select name="mapel" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white">
+              ${state.mapel.map(m => `<option value="${esc(m.nama)}">${esc(m.nama)}</option>`).join("")}
+            </select>
+            <input name="topik" placeholder="Topik pertemuan" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-[200px]" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">+ Tambah Sesi</button>
+          </form>
+        ` : ""}
 
         <div class="space-y-4">
           ${state.sesi.map((se) => `
             <div class="bg-white rounded-xl border border-slate-200 p-4">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-100">
                 <div>
-                  <span class="text-xs font-mono text-indigo-600">${se.tanggal}</span>
-                  <h2 class="font-bold text-slate-900">${se.mapel} — ${se.topik}</h2>
+                  <span class="text-xs font-mono text-indigo-600">${esc(se.tanggal)}</span>
+                  <h2 class="font-bold text-slate-900">${esc(se.mapel)} — ${esc(se.topik)}</h2>
                 </div>
               </div>
               <div class="divide-y divide-slate-100">
@@ -287,8 +386,8 @@
                   return `
                     <div class="py-2 flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span class="text-xs font-mono text-slate-400 mr-2">${sw.nis}</span>
-                        <span class="font-medium text-sm">${sw.nama}</span>
+                        <span class="text-xs font-mono text-slate-400 mr-2">${esc(sw.nis)}</span>
+                        <span class="font-medium text-sm">${esc(sw.nama)}</span>
                       </div>
                       <div class="flex gap-1">
                         ${["H", "I", "S", "A"].map((code) => {
@@ -314,14 +413,33 @@
 
     function renderSurat() {
       const isAdmin = state.role === "admin";
+      const isSiswa = state.role === "siswa";
+      const list = isSiswa
+        ? state.surat.filter((sr) => sr.siswaId === CURRENT_SISWA_ID)
+        : state.surat;
+
       return `
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div>
-            <h1 class="text-2xl font-bold">Surat Izin &amp; Sakit</h1>
-            <p class="text-sm text-slate-500">Persetujuan admin otomatis menyinkronkan status absensi siswa pada sesi terkait.</p>
-          </div>
-          <button id="addSuratBtn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">+ Ajukan Surat</button>
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold">${isSiswa ? "Surat Izin & Sakit Saya" : "Verifikasi Surat Izin & Sakit"}</h1>
+          <p class="text-sm text-slate-500">${isAdmin
+            ? "Tinjau pengajuan siswa. Persetujuan otomatis menyinkronkan status absensi pada sesi terkait (tanpa menimpa status Hadir); penolakan wajib memberi catatan."
+            : "Ajukan surat izin atau sakit. Persetujuan admin otomatis mengubah absensi pada sesi terkait."}</p>
         </div>
+
+        ${isSiswa ? `
+          <form id="suratForm" class="bg-white rounded-xl border border-slate-200 p-4 mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 items-center">
+            <select name="sesiId" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white">
+              ${state.sesi.map(se => `<option value="${se.id}">${esc(se.tanggal)} · ${esc(se.mapel)}</option>`).join("")}
+            </select>
+            <select name="jenis" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="Izin">Izin</option>
+              <option value="Sakit">Sakit</option>
+            </select>
+            <input name="alasan" placeholder="Alasan izin/sakit" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm" />
+            <input type="file" name="berkas" accept=".pdf,.jpg,.jpeg,.png" class="text-xs w-full" title="Lampiran (opsional di demo)" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 whitespace-nowrap">+ Ajukan Surat</button>
+          </form>
+        ` : ""}
 
         <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
           <table class="w-full text-sm text-left">
@@ -330,27 +448,34 @@
                 <th class="px-4 py-3">Siswa</th>
                 <th class="px-4 py-3">Sesi</th>
                 <th class="px-4 py-3">Jenis</th>
-                <th class="px-4 py-3">Alasan</th>
+                <th class="px-4 py-3">Alasan &amp; Lampiran</th>
                 <th class="px-4 py-3">Status</th>
                 ${isAdmin ? `<th class="px-4 py-3 text-right">Aksi Admin</th>` : ""}
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              ${state.surat.map((sr) => {
+              ${list.length === 0 ? `<tr><td colspan="${isAdmin ? 6 : 5}" class="px-4 py-6 text-center text-sm text-slate-400">Belum ada surat.</td></tr>` : ""}
+              ${list.map((sr) => {
                 const sw = state.siswa.find((x) => x.id === sr.siswaId);
                 const se = state.sesi.find((x) => x.id === sr.sesiId);
                 const badge = sr.status === "Disetujui" ? "bg-emerald-100 text-emerald-700" : sr.status === "Ditolak" ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-700";
                 return `
                   <tr>
-                    <td class="px-4 py-3 font-medium">${sw ? sw.nama : "-"}</td>
-                    <td class="px-4 py-3 text-xs text-slate-600">${se ? `${se.tanggal} (${se.mapel})` : "-"}</td>
-                    <td class="px-4 py-3">${sr.jenis}</td>
-                    <td class="px-4 py-3 text-slate-600">${sr.alasan}</td>
-                    <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badge}">${sr.status}</span></td>
+                    <td class="px-4 py-3 font-medium">${esc(sw ? sw.nama : "-")}</td>
+                    <td class="px-4 py-3 text-xs text-slate-600">${se ? `${esc(se.tanggal)} (${esc(se.mapel)})` : "-"}</td>
+                    <td class="px-4 py-3">${esc(sr.jenis)}</td>
+                    <td class="px-4 py-3 text-slate-600">
+                      <div>${esc(sr.alasan)}</div>
+                      ${sr.file ? `<div class="text-xs font-mono text-indigo-600">${esc(sr.file)}</div>` : ""}
+                      ${sr.catatan ? `<div class="text-xs text-rose-600 mt-0.5">Catatan: ${esc(sr.catatan)}</div>` : ""}
+                    </td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badge}">${esc(sr.status)}</span></td>
                     ${isAdmin ? `
-                      <td class="px-4 py-3 text-right space-x-1">
-                        <button data-approve="${sr.id}" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700">Setujui</button>
-                        <button data-reject="${sr.id}" class="px-2.5 py-1 rounded bg-rose-600 text-white text-xs font-medium hover:bg-rose-700">Tolak</button>
+                      <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                        ${sr.status === "Menunggu" ? `
+                          <button data-approve="${sr.id}" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700">Setujui</button>
+                          <button data-reject="${sr.id}" class="px-2.5 py-1 rounded bg-rose-600 text-white text-xs font-medium hover:bg-rose-700">Tolak</button>
+                        ` : `<span class="text-xs text-slate-400">Selesai</span>`}
                       </td>
                     ` : ""}
                   </tr>
@@ -364,11 +489,12 @@
 
     function renderMaster(type) {
       const rows = state[type];
-      const cols = type === "siswa" ? ["NIS", "Nama"] : type === "guru" ? ["NIP", "Nama", "Mapel"] : ["Kode", "Nama"];
+      const cols = type === "siswa" ? ["NIS", "Nama", "L/P"] : type === "guru" ? ["NIP", "Nama", "Mapel"] : ["Kode", "Nama"];
       const formFields =
         type === "siswa"
           ? `<input name="nis" placeholder="NIS (contoh: 2026005)" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm" />
-             <input name="nama" placeholder="Nama lengkap siswa" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-[200px]" />`
+             <input name="nama" placeholder="Nama lengkap siswa" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-[200px]" />
+             <select name="jk" class="border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white"><option value="L">Laki-laki (L)</option><option value="P">Perempuan (P)</option></select>`
           : type === "guru"
           ? `<input name="nip" placeholder="NIP (contoh: 19900101)" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm" />
              <input name="nama" placeholder="Nama guru" required class="border border-slate-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-[180px]" />
@@ -393,9 +519,10 @@
             <tbody class="divide-y divide-slate-100">
               ${rows.map(r => `
                 <tr>
-                  <td class="px-4 py-3 font-mono text-xs text-slate-500">${r.nis || r.nip || r.kode}</td>
-                  <td class="px-4 py-3 font-medium">${r.nama}</td>
-                  ${r.mapel ? `<td class="px-4 py-3 text-slate-600">${r.mapel}</td>` : ""}
+                  <td class="px-4 py-3 font-mono text-xs text-slate-500">${esc(r.nis || r.nip || r.kode)}</td>
+                  <td class="px-4 py-3 font-medium">${esc(r.nama)}</td>
+                  ${type === "siswa" ? `<td class="px-4 py-3 text-slate-600">${esc(r.jk || "-")}</td>` : ""}
+                  ${type === "guru" ? `<td class="px-4 py-3 text-slate-600">${esc(r.mapel || "-")}</td>` : ""}
                   <td class="px-4 py-3 text-right">
                     <button data-del-master="${type}:${r.id}" class="px-2.5 py-1 rounded bg-rose-50 text-rose-600 text-xs font-medium hover:bg-rose-100">Hapus</button>
                   </td>
@@ -433,22 +560,42 @@
         };
       });
 
-      const addSesiBtn = document.getElementById("addSesiBtn");
-      if (addSesiBtn) {
-        addSesiBtn.onclick = () => {
+      const sesiForm = document.getElementById("sesiForm");
+      if (sesiForm) {
+        sesiForm.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = Object.fromEntries(new FormData(sesiForm));
           const nextId = (state.sesi.at(-1)?.id || 0) + 1;
-          state.sesi.push({ id: nextId, tanggal: "2026-12-21", mapel: "Pemrograman Web", topik: `Pertemuan #${nextId}` });
+          state.sesi.push({
+            id: nextId,
+            tanggal: String(fd.tanggal || "2026-12-21"),
+            mapel: String(fd.mapel || "-"),
+            topik: String(fd.topik || "").trim() || `Pertemuan #${nextId}`
+          });
           state.absensi[nextId] = {};
           saveState();
           render();
         };
       }
 
-      const addSuratBtn = document.getElementById("addSuratBtn");
-      if (addSuratBtn) {
-        addSuratBtn.onclick = () => {
+      const suratForm = document.getElementById("suratForm");
+      if (suratForm) {
+        suratForm.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(suratForm);
+          const fileObj = fd.get("berkas");
+          const fileName = fileObj && fileObj.name ? fileObj.name : "lampiran.pdf";
           const nextId = (state.surat.at(-1)?.id || 0) + 1;
-          state.surat.push({ id: nextId, siswaId: 1, sesiId: state.sesi[0].id, jenis: "Izin", alasan: "Keperluan keluarga (demo)", status: "Menunggu" });
+          state.surat.push({
+            id: nextId,
+            siswaId: CURRENT_SISWA_ID,
+            sesiId: Number(fd.get("sesiId")),
+            jenis: String(fd.get("jenis")),
+            alasan: String(fd.get("alasan")).trim(),
+            file: fileName,
+            status: "Menunggu",
+            catatan: ""
+          });
           saveState();
           render();
         };
@@ -459,8 +606,11 @@
           const sr = state.surat.find((x) => x.id === Number(btn.dataset.approve));
           if (sr) {
             sr.status = "Disetujui";
+            sr.catatan = "";
             if (!state.absensi[sr.sesiId]) state.absensi[sr.sesiId] = {};
-            state.absensi[sr.sesiId][sr.siswaId] = sr.jenis === "Sakit" ? "S" : "I";
+            if (state.absensi[sr.sesiId][sr.siswaId] !== "H") {
+              state.absensi[sr.sesiId][sr.siswaId] = sr.jenis === "Sakit" ? "S" : "I";
+            }
             saveState();
             render();
           }
@@ -471,7 +621,10 @@
         btn.onclick = () => {
           const sr = state.surat.find((x) => x.id === Number(btn.dataset.reject));
           if (sr) {
+            const catatan = prompt("Masukkan alasan penolakan (wajib):", sr.catatan || "Lampiran kurang jelas");
+            if (!catatan || !catatan.trim()) return;
             sr.status = "Ditolak";
+            sr.catatan = catatan.trim();
             saveState();
             render();
           }
@@ -486,7 +639,7 @@
           const fd = Object.fromEntries(new FormData(masterForm));
           const nextId = (state[type].at(-1)?.id || 0) + 1;
           if (type === "siswa") {
-            state.siswa.push({ id: nextId, nis: fd.nis.trim(), nama: fd.nama.trim(), aktif: true });
+            state.siswa.push({ id: nextId, nis: fd.nis.trim(), nama: fd.nama.trim(), jk: fd.jk || "L", aktif: true });
           } else if (type === "guru") {
             state.guru.push({ id: nextId, nip: fd.nip.trim(), nama: fd.nama.trim(), mapel: fd.mapel.trim() });
           } else {
